@@ -1,0 +1,55 @@
+# Package metadata, compression, and versioning settings for repacked .deb builds.
+[package]
+maintainer = "amaxcz <amaxcz@users.noreply.github.com>"
+name_suffix = "-legacy"
+version_suffix = "amaxcz"
+# Append UTC build timestamp (.YYYYMMDD.HHMM) so rebuilds sort strictly newer in dpkg
+# without colliding with prior packages or causing apt hash-mismatch errors.
+append_timestamp = true
+section = "kernel"
+priority = "optional"
+# LZMA preset (0..9). 6 gives ~5x compression (~4 min per full extra package); 3 is ~3x faster.
+xz_preset = 6
+
+# Upstream Ubuntu Release signature verification via gpgv.
+[security]
+# "auto" (verify if gpgv + keyring exist), "require" (fail if unavailable), or "off".
+verify_upstream_sig = "auto"
+ubuntu_keyring = "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+
+# Classic APT repository settings published to GitHub Pages (gh-pages branch).
+[apt]
+suite = "legacy"
+component = "main"
+origin = "repacked-lts-kernels"
+label = "Repacked Ubuntu LTS Kernels"
+description = "Security-patched Ubuntu LTS kernels repackaged with control.tar.gz, data.tar.xz, and uncompressed .ko modules for legacy Debian/Ubuntu."
+base_url = "http://repacked-lts-kernels.dont-stop-me-now.com"
+# Project page and author shown in the footer of the generated index.html.
+homepage = "https://github.com/amaxcz/repacked-lts-kernels"
+author = "Aleksey Maximov"
+author_url = "https://github.com/amaxcz"
+# Number of ABI builds kept per kernel series (1 minimizes repo size; 2 allows apt rollback).
+keep_versions = 1
+
+# Kernel branches tracked and built by repack.py and GitHub Actions.
+[[targets]]
+id = "5.15-lts"
+branch = "5.15 LTS"
+suite = "jammy-security"
+arch = "amd64"
+meta_package = "linux-image-legacy-5.15"
+
+[[targets]]
+id = "6.8-lts"
+branch = "6.8 LTS"
+suite = "noble-security"
+arch = "amd64"
+meta_package = "linux-image-legacy-6.8"
+
+[[targets]]
+id = "7.0-lts"
+branch = "7.0 LTS"
+suite = "resolute-security"
+arch = "amd64"
+meta_package = "linux-image-legacy-7.0"
