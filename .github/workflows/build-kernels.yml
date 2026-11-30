@@ -1,0 +1,359 @@
+name: Build & Publish APT Repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Check daily for new Ubuntu security kernel updates at 06:00 UTC.
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: "Force rebuild kernels and headers even if live APT already has the latest upstream version"
+        required: false
+        type: boolean
+        default: false
+      force_firmware_rebuild:
+        description: "Force rebuild linux-firmware-legacy even if Resolute and Jammy versions match live APT"
+        required: false
+        type: boolean
+        default: false
+      refresh_cve_only:
+        description: "Regenerate security.html / security-YYYY.html / security.csv without rebuilding kernel .debs"
+        required: false
+        type: boolean
+        default: false
+
+# Serialize gh-pages publishing so concurrent cron and manual dispatches never race.
+concurrency:
+  group: apt-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Run unit tests before downloading or repacking upstream kernels.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  # Load target branches and APT settings from config.toml to drive the build matrix.
+  matrix:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.load.outputs.targets }}
+      apt_suite: ${{ steps.load.outputs.apt_suite }}
+      apt_base_url: ${{ steps.load.outputs.apt_base_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: load
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, tomllib
+          cfg = tomllib.load(open("config.toml", "rb"))
+          print("targets=" + json.dumps(cfg["targets"]))
+          print("apt_suite=" + cfg["apt"]["suite"])
+          print("apt_base_url=" + cfg["apt"]["base_url"].rstrip("/"))
+          EOF
+
+  # Repack each configured Ubuntu LTS target purely in Python 3.14 and verify .deb outputs.
+  build:
+    needs: [test, matrix]
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && inputs.refresh_cve_only != true
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJson(needs.matrix.outputs.targets) }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Ensure Ubuntu keyring, dash/devscripts, and static build libs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gpgv ubuntu-keyring dash devscripts libelf-dev libdw-dev libssl-dev zlib1g-dev libzstd-dev libbz2-dev liblzma-dev pkg-config
+
+      - name: Repack ${{ matrix.target.branch }}
+        run: |
+          python repack.py \
+            --target "${{ matrix.target.id }}" \
+            --output-dir dist_kernel \
+            --verify-upstream-sig require \
+            --check-apt-url "${{ needs.matrix.outputs.apt_base_url }}/dists/${{ needs.matrix.outputs.apt_suite }}/main/binary-${{ matrix.target.arch }}/Packages.gz" \
+            ${{ inputs.force_rebuild && '--force' || '' }}
+
+      - name: Verify built kernel .deb packages with dpkg-deb and dash/checkbashisms
+        run: |
+          shopt -s nullglob
+          debs=(dist_kernel/*.deb)
+          if [ ${#debs[@]} -eq 0 ]; then
+            echo "No kernel .deb packages built; skipping verification."
+            exit 0
+          fi
+          for deb in "${debs[@]}"; do
+            echo "=== Inspecting $deb ==="
+            dpkg-deb -I "$deb"
+            tmpdir=$(mktemp -d)
+            dpkg-deb -c "$deb" > "$tmpdir/contents.txt"
+            head -n 30 "$tmpdir/contents.txt"
+            dpkg-deb -e "$deb" "$tmpdir"
+            for script in "$tmpdir/postinst" "$tmpdir/postrm"; do
+              if [ -f "$script" ]; then
+                dash -n "$script"
+                checkbashisms "$script"
+              fi
+            done
+            rm -rf "$tmpdir"
+          done
+
+      - name: Upload built kernel .deb packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: debs-kernel-${{ matrix.target.id }}
+          path: dist_kernel/*.deb
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Repack ${{ matrix.target.branch }} headers (static tools)
+        id: headers
+        continue-on-error: true
+        run: |
+          python repack_headers.py \
+            --target "${{ matrix.target.id }}" \
+            --output-dir dist_headers \
+            --verify-upstream-sig require \
+            --check-apt-url "${{ needs.matrix.outputs.apt_base_url }}/dists/${{ needs.matrix.outputs.apt_suite }}/main/binary-${{ matrix.target.arch }}/Packages.gz" \
+            ${ABI:+--abi "$ABI"} \
+            ${{ inputs.force_rebuild && '--force' || '' }}
+
+      - name: Verify built headers .deb packages with dpkg-deb and dash/checkbashisms
+        if: steps.headers.outcome == 'success'
+        run: |
+          shopt -s nullglob
+          debs=(dist_headers/*.deb)
+          if [ ${#debs[@]} -eq 0 ]; then
+            echo "No headers .deb packages built; skipping verification."
+            exit 0
+          fi
+          for deb in "${debs[@]}"; do
+            echo "=== Inspecting $deb ==="
+            dpkg-deb -I "$deb"
+            tmpdir=$(mktemp -d)
+            dpkg-deb -c "$deb" > "$tmpdir/contents.txt"
+            head -n 30 "$tmpdir/contents.txt"
+            dpkg-deb -e "$deb" "$tmpdir"
+            for script in "$tmpdir/postinst" "$tmpdir/postrm"; do
+              if [ -f "$script" ]; then
+                dash -n "$script"
+                checkbashisms "$script"
+              fi
+            done
+            rm -rf "$tmpdir"
+          done
+
+      - name: Upload built headers .deb packages
+        if: steps.headers.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: debs-headers-${{ matrix.target.id }}
+          path: dist_headers/*.deb
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # Repack Ubuntu Resolute + Jammy obsolete firmware independently so kernel security
+  # updates are never blocked if firmware packaging or size limits fail.
+  firmware:
+    needs: [test, matrix]
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && inputs.refresh_cve_only != true
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Ensure Ubuntu keyring and dpkg-deb tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gpgv ubuntu-keyring dash devscripts
+
+      - name: Repack legacy firmware (Resolute + Jammy obsolete)
+        id: fw_repack
+        run: |
+          python repack_firmware.py \
+            --output-dir dist_firmware \
+            --verify-upstream-sig require \
+            --check-apt-url "${{ needs.matrix.outputs.apt_base_url }}/dists/${{ needs.matrix.outputs.apt_suite }}/main/binary-amd64/Packages.gz" \
+            ${{ inputs.force_firmware_rebuild && '--force' || '' }}
+
+      - name: Verify built firmware .deb packages
+        if: steps.fw_repack.outcome == 'success'
+        run: |
+          shopt -s nullglob
+          debs=(dist_firmware/*.deb)
+          if [ ${#debs[@]} -eq 0 ]; then
+            echo "No firmware .deb packages built; skipping verification."
+            exit 0
+          fi
+          for deb in "${debs[@]}"; do
+            echo "=== Inspecting $deb ==="
+            dpkg-deb -I "$deb"
+          done
+
+      - name: Upload built firmware .deb packages
+        if: steps.fw_repack.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: debs-firmware
+          path: dist_firmware/*.deb
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # Merge any successfully built .deb packages with retained packages from gh-pages,
+  # rebuild APT metadata, and force-push a single orphan commit.
+  publish:
+    needs: [matrix, build, firmware]
+    if: always() && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Download newly built .deb artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: debs-*
+          path: new_debs
+          merge-multiple: true
+
+      - name: Rebuild APT repository and publish to gh-pages
+        env:
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          mkdir -p new_debs
+          has_new=$(find new_debs -name '*.deb' 2>/dev/null | head -n 1 || true)
+          refresh_cve_only="false"
+          if [ "${{ inputs.refresh_cve_only }}" = "true" ]; then
+            refresh_cve_only="true"
+          elif [ -z "$has_new" ] && [ "$FORCE_REBUILD" != "true" ]; then
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              refresh_cve_only="true"
+            else
+              echo "No new kernel packages built; skipping gh-pages publish."
+              exit 0
+            fi
+          fi
+
+          mkdir -p old_pages
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages --depth=1
+            git archive FETCH_HEAD | tar -x -C old_pages
+          fi
+
+          if [ "$refresh_cve_only" = "true" ]; then
+            if [ ! -d old_pages/dists ] || [ ! -d old_pages/pool ]; then
+              echo "No existing gh-pages repository; skipping CVE-only refresh."
+              exit 0
+            fi
+            : "${GPG_PRIVATE_KEY:?GPG_PRIVATE_KEY secret is required to publish official repository}"
+            printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+            key_id=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')
+            python apt_repo.py \
+              --config config.toml \
+              --input-dir old_pages/pool \
+              --output-dir gh_pages_out \
+              --base-url "${{ needs.matrix.outputs.apt_base_url }}" \
+              --gpg-key-id "$key_id" \
+              --gpg-passphrase-env GPG_PASSPHRASE
+            if ! python security_report.py --packages-dir gh_pages_out --output-dir gh_pages_out; then
+              echo "Warning: CVE report generation failed; preserving previous security.html/csv if present."
+              cp -f old_pages/security.html old_pages/security-*.html old_pages/security.csv gh_pages_out/ 2>/dev/null || true
+            fi
+          else
+            gpg_args=""
+            : "${GPG_PRIVATE_KEY:?GPG_PRIVATE_KEY secret is required to publish official repository}"
+            printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+            key_id=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')
+            gpg_args="--gpg-key-id $key_id --gpg-passphrase-env GPG_PASSPHRASE"
+
+            python apt_repo.py \
+              --config config.toml \
+              --input-dir new_debs \
+              --input-dir old_pages/pool \
+              --output-dir gh_pages_out \
+              --base-url "${{ needs.matrix.outputs.apt_base_url }}" \
+              $gpg_args
+
+            if ! python security_report.py --packages-dir gh_pages_out --output-dir gh_pages_out; then
+              echo "Warning: CVE report generation failed; preserving previous security.html/csv if present."
+              cp -f old_pages/security.html old_pages/security-*.html old_pages/security.csv gh_pages_out/ 2>/dev/null || true
+            fi
+          fi
+
+          apt_host=$(printf '%s\n' "${{ needs.matrix.outputs.apt_base_url }}" | sed -E 's#^https?://([^/:]+).*#\1#')
+          case "$apt_host" in
+            ""|*.github.io) ;;
+            *) printf '%s\n' "$apt_host" > gh_pages_out/CNAME ;;
+          esac
+
+          cd gh_pages_out
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update APT repository ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin gh-pages
+
+      - name: Smoke-check published endpoints
+        if: success()
+        run: |
+          base="${{ needs.matrix.outputs.apt_base_url }}"
+          https_base="https://${base#http://}"
+          https_base="${https_base#https://}"
+          https_base="https://$https_base"
+          for path in "/dists/${{ needs.matrix.outputs.apt_suite }}/InRelease" "/security.html" "/releases.json"; do
+            for attempt in 1 2 3; do
+              if curl -fsSI --max-time 15 "${https_base}${path}" >/dev/null 2>&1; then
+                echo "OK: ${https_base}${path}"
+                break
+              fi
+              sleep 10
+            done || echo "Warning: ${https_base}${path} did not respond immediately (GitHub Pages/CDN propagation may still be in progress)."
+          done
+
+      - name: Prune old workflow runs
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs?per_page=100" \
+            --jq '.workflow_runs | sort_by(.created_at) | reverse | .[10:] | .[] | select(.status == "completed") | .id' \
+            | while read -r id; do
+                [ -n "$id" ] && gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id" || true
+              done
