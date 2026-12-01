@@ -8,6 +8,7 @@ import email.message
 import gzip
 import hashlib
 import io
+import json
 import lzma
 import os
 import pathlib
@@ -22,6 +23,7 @@ from compression import zstd
 from unittest import mock
 
 import apt_repo
+import build_local
 import deb_utils
 import repack
 
@@ -820,6 +822,100 @@ class OrchestrationAndCliTests(unittest.TestCase):
             env_text = gh_env.read_text(encoding="utf-8")
             self.assertIn("ABI=6.8.0-49-generic\n", env_text)
             self.assertIn("SKIP=true\n", env_text)
+
+    def test_local_builder_bundle_and_fail_closed(self) -> None:
+        abi = "6.8.0-49-generic"
+        version = "6.8.0-49.49"
+        remote = build_local.UBUNTU_MIRROR
+        index_root = f"{remote}/dists/noble-security"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            keyring = root / "ubuntu.gpg"
+            keyring.touch()
+            image_name = f"linux-image-{abi}"
+            modules_name = f"linux-modules-{abi}"
+            fixtures = {
+                image_name: {f"./boot/vmlinuz-{abi}": b"kernel"},
+                modules_name: {
+                    f"./lib/modules/{abi}/kernel/fs/ext4/ext4.ko.zst": zstd.compress(b"ext4"),
+                },
+                f"linux-modules-extra-{abi}": {
+                    f"./lib/modules/{abi}/kernel/drivers/gpu/display.ko.zst": zstd.compress(b"display"),
+                    f"./lib/modules/{abi}/kernel/fs/nls/nls_utf8.ko.zst": zstd.compress(b"nls"),
+                },
+            }
+            stanzas = [
+                f"Package: linux-image-generic\nVersion: {version}\nDepends: {image_name}\n"
+                f"Filename: unused.deb\nSize: 1\nSHA256: {'a' * 64}\n"
+            ]
+            responses = {}
+            for name, files in fixtures.items():
+                filename = f"{name}.deb"
+                fixture = root / filename
+                _make_sample_deb(fixture, files, {
+                    "Package": name, "Version": version, "Architecture": "amd64",
+                })
+                data = fixture.read_bytes()
+                responses[f"{remote}/{filename}"] = data
+                stanzas.append(
+                    f"Package: {name}\nVersion: {version}\nFilename: {filename}\n"
+                    f"Size: {len(data)}\nSHA256: {hashlib.sha256(data).hexdigest()}\n"
+                )
+            index = gzip.compress("\n".join(stanzas).encode())
+            index_path = "main/binary-amd64/Packages.gz"
+            responses[f"{index_root}/{index_path}"] = index
+            responses[f"{index_root}/Release"] = (
+                f"SHA256:\n {hashlib.sha256(index).hexdigest()} {len(index)} {index_path}\n".encode()
+            )
+            responses[f"{index_root}/Release.gpg"] = b"fixture signature"
+
+            def fixture_response(request, **_kwargs):
+                return _FakeHTTPResponse(200, responses[request.full_url])
+
+            options = ["--target", "6.8-lts", "--ubuntu-keyring", str(keyring)]
+            with (
+                mock.patch("build_local.shutil.which", return_value="/usr/bin/gpgv"),
+                mock.patch("repack.verify_release_signature", return_value=True) as verify,
+                mock.patch("deb_utils.urllib.request.urlopen", side_effect=fixture_response) as fetch,
+                mock.patch.dict(os.environ, {"GITHUB_ENV": str(root / "github-env")}),
+                mock.patch("sys.stdout", new_callable=io.StringIO) as stdout,
+            ):
+                for profile, expected_count in [("minimal", 3), ("full", 4)]:
+                    output = root / profile
+                    self.assertEqual(build_local.main(options + [
+                        "--profile", profile, "--output-dir", str(output),
+                        "--expect-upstream-version", version,
+                    ]), 0)
+                    manifest_path = output / "manifest.json"
+                    self.assertEqual(stdout.getvalue().splitlines()[-1], str(manifest_path.resolve()))
+                    manifest = json.loads(manifest_path.read_text())
+                    self.assertEqual(manifest["kernel_release"], abi)
+                    self.assertEqual(manifest["upstream_version"], version)
+                    self.assertEqual(len(manifest["packages"]), expected_count)
+                    listed = {package["file"] for package in manifest["packages"]}
+                    self.assertEqual(listed, {path.name for path in output.glob("*.deb")})
+                    for package in manifest["packages"]:
+                        digest = hashlib.sha256((output / package["file"]).read_bytes()).hexdigest()
+                        self.assertEqual(package["sha256"], digest)
+                        self.assertIn(f"{digest}  {package['file']}", (output / "SHA256SUMS").read_text())
+
+                self.assertEqual(verify.call_args.kwargs["mode"], "require")
+                self.assertFalse((root / "github-env").exists())
+
+                bad_output = root / "failed"
+                fetch.reset_mock()
+                self.assertEqual(build_local.main(options + [
+                    "--output-dir", str(bad_output), "--expect-upstream-version", "0.0",
+                ]), 1)
+                self.assertFalse(bad_output.exists())
+                self.assertFalse(any(call.args[0].full_url.endswith(".deb") for call in fetch.call_args_list))
+
+                verify.side_effect = deb_utils.RepackError("invalid signature")
+                fetch.reset_mock()
+                self.assertEqual(build_local.main(options + ["--output-dir", str(bad_output)]), 1)
+                self.assertFalse(bad_output.exists())
+                self.assertEqual(fetch.call_count, 2)
 
     def test_cli_exit_codes(self) -> None:
         """Verify main() returns 2 on invalid args and 1 on RepackError."""
