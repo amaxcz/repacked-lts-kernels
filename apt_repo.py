@@ -504,6 +504,7 @@ def _render_discovery_files(
         f"- Plain HTTP endpoint (for Debian 7 / Ubuntu 12.04 legacy GnuTLS & TLS-filtered networks): {http_url}/",
         f"- HTTPS endpoint: {https_url}/",
         f"- Source code & documentation: {apt_cfg.homepage}",
+        f"- Local builder for AI agents and automated deployment: {apt_cfg.homepage}/blob/main/docs/local-builder.md",
         f"- CVE & Security Tracker (5.15 / 6.8 / 7.0 LTS): {https_url}/security.html (CSV: {https_url}/security.csv)",
         f"- Byte-for-byte upstream verifier: {apt_cfg.homepage}/blob/main/verify_upstream.py",
         *(
