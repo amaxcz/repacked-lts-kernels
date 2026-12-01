@@ -7,6 +7,13 @@ Security-patched Ubuntu LTS Linux kernels (`5.15 LTS`, `6.8 LTS`, and `7.0 LTS`)
 - **HTTPS** *(Debian 8+, Ubuntu 14.04+, Linux Mint, key checksum verification; requires `apt-transport-https` on Debian ≤ 9 / Ubuntu ≤ 16.04)*: https://repacked-lts-kernels.dont-stop-me-now.com/
 - **CVE & Security Tracker** *(5.15 / 6.8 / 7.0 LTS per-CVE status & CSV)*: https://repacked-lts-kernels.dont-stop-me-now.com/security.html ([plain HTTP](http://repacked-lts-kernels.dont-stop-me-now.com/security.html) · [CSV](https://repacked-lts-kernels.dont-stop-me-now.com/security.csv))
 
+## Choose a delivery method
+
+- **Install via APT.** Use the published repository and its metapackages for ongoing kernel updates.
+- **Build from Ubuntu locally.** Use the [local builder for AI agents and automated deployment](docs/local-builder.md)
+  to verify and repack Ubuntu's packages on your own runner. The builder produces a local bundle for VM images,
+  offline hosts or your own update pipeline. It uses no project APT endpoint or signing key.
+
 ## Quick Start (TL;DR)
 
 Signed with an **RSA-4096** GPG key (compatible with `gpgv 1.4` on Debian 7) and served over plain HTTP so it works out of the box without `apt-transport-https` or TLS 1.2/ECDSA issues:
