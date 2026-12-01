@@ -1226,6 +1226,9 @@ def build_target_packages(
     check_apt_url: str | None,
     force: bool,
     dry_run: bool,
+    *,
+    expected_upstream_version: str | None = None,
+    emit_github_env: bool = True,
 ) -> list[pathlib.Path]:
     """Download, verify, and repack all legacy ``.deb`` packages for ``target``."""
     mirror = (target.mirror or default_mirror_for_suite(target.suite)).rstrip("/")
@@ -1294,6 +1297,11 @@ def build_target_packages(
 
         packages = parse_packages_index(packages_text)
         abi, image_pkg, modules_pkg, extra_pkg = resolve_kernel_packages(packages)
+        if expected_upstream_version is not None and image_pkg.version != expected_upstream_version:
+            raise RepackError(
+                f"Expected Ubuntu kernel version {expected_upstream_version}, but {target.suite} "
+                f"selected {image_pkg.version}."
+            )
         now_utc = datetime.datetime.now(datetime.timezone.utc)
         repacked_version = format_repacked_version(image_pkg.version, pkg_cfg, now_utc=now_utc)
         image_repacked_name = f"linux-image-{abi}{pkg_cfg.name_suffix}"
@@ -1306,13 +1314,14 @@ def build_target_packages(
             image_pkg.version,
             repacked_version,
         )
-        write_github_env(
-            {
-                "ABI": abi,
-                "UPSTREAM_VER": image_pkg.version,
-                "REPACK_VER": repacked_version,
-            }
-        )
+        if emit_github_env:
+            write_github_env(
+                {
+                    "ABI": abi,
+                    "UPSTREAM_VER": image_pkg.version,
+                    "REPACK_VER": repacked_version,
+                }
+            )
 
         major_minor = ".".join(abi.split(".")[:2])
         expected_set = [
@@ -1342,7 +1351,8 @@ def build_target_packages(
                 image_repacked_name,
                 image_pkg.version,
             )
-            write_github_env({"SKIP": "true"})
+            if emit_github_env:
+                write_github_env({"SKIP": "true"})
             return []
 
         if dry_run:
@@ -1484,7 +1494,8 @@ def build_target_packages(
                 )
                 built_paths.append(full_meta_deb)
 
-        write_github_env({"SKIP": "false"})
+        if emit_github_env:
+            write_github_env({"SKIP": "false"})
         return built_paths
 
 
