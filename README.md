@@ -215,7 +215,7 @@ Unattended-Upgrade::Origins-Pattern {
   Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
   // Debian 8+ / Ubuntu 14.04+ only (schedule off-peak reboot):
   // Unattended-Upgrade::Automatic-Reboot-Time "04:00";
-  // Prevents conffile prompts and works around Debian 7 python-apt 0.8.8 AcquireItem.is_trusted bug:
+  // Prevents conffile prompts and works around Debian 7 (python-apt 0.8.8):
   Dpkg::Options {
       "--force-confdef";
       "--force-confold";
