@@ -233,6 +233,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+      deployments: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -347,7 +348,7 @@ jobs:
             done || echo "Warning: ${https_base}${path} did not respond immediately (GitHub Pages/CDN propagation may still be in progress)."
           done
 
-      - name: Prune old workflow runs
+      - name: Prune old workflow runs and deployments
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -356,4 +357,10 @@ jobs:
             --jq '.workflow_runs | sort_by(.created_at) | reverse | .[10:] | .[] | select(.status == "completed") | .id' \
             | while read -r id; do
                 [ -n "$id" ] && gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id" || true
+              done
+          gh api "repos/${{ github.repository }}/deployments?per_page=100" \
+            --jq 'sort_by(.created_at) | reverse | .[5:] | .[].id' \
+            | while read -r id; do
+                [ -n "$id" ] && gh api -X POST "repos/${{ github.repository }}/deployments/$id/statuses" -f state=inactive >/dev/null 2>&1 || true
+                [ -n "$id" ] && gh api -X DELETE "repos/${{ github.repository }}/deployments/$id" || true
               done
