@@ -54,6 +54,7 @@ from deb_utils import (
     SecurityConfig,
     SignalInterrupt,
     TargetConfig,
+    __version__ as DEB_UTILS_VERSION,
     acquire_run_lock,
     build_control_tar_gz,
     download_to_path,
@@ -65,6 +66,8 @@ from deb_utils import (
     verify_release_signature,
     write_deb_archive,
 )
+
+__version__ = "2026.12.02.1314"
 
 LOG = logging.getLogger("repack")
 
@@ -1539,6 +1542,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse CLI arguments."""
     parser = argparse.ArgumentParser(
         description="Repack Ubuntu LTS kernels into legacy .deb packages purely in Python 3.14."
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__} (deb_utils {DEB_UTILS_VERSION})",
     )
     parser.add_argument(
         "--config",

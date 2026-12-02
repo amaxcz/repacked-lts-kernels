@@ -8,6 +8,7 @@ generation run identically on macOS, Linux, and CI runners without external
 
 from __future__ import annotations
 
+import argparse
 import base64
 import bz2
 import contextlib
@@ -39,6 +40,8 @@ if sys.version_info < (3, 14):
 
 from compression import zstd
 
+__version__ = "2026.12.02.1314"
+
 __all__ = [
     "AR_MAGIC",
     "AptConfig",
@@ -53,6 +56,7 @@ __all__ = [
     "SecurityConfig",
     "SignalInterrupt",
     "TargetConfig",
+    "__version__",
     "acquire_run_lock",
     "build_control_tar_gz",
     "compare_deb_versions",
@@ -446,7 +450,12 @@ def download_to_path(
     for attempt in range(1, retries + 1):
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "repacked-lts-kernels/1.0"},
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                )
+            },
         )
         hasher = hashlib.sha256()
         total_bytes = 0
@@ -1165,3 +1174,16 @@ def generate_openpgp_rsa_keypair(
         public_key_asc=_armor_openpgp("PUBLIC KEY", public_key_gpg),
         public_key_gpg=public_key_gpg,
     )
+
+
+if __name__ == "__main__":
+    _parser = argparse.ArgumentParser(
+        description="Shared pure-Python utilities for Debian packaging, TOML config, locking, and HTTP."
+    )
+    _parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    _parser.parse_args()
+    _parser.print_help()

@@ -35,11 +35,14 @@ from deb_utils import (
     AptConfig,
     CHUNK_SIZE,
     RepackError,
+    __version__ as DEB_UTILS_VERSION,
     compare_deb_versions,
     generate_openpgp_rsa_keypair,
     load_config,
     read_deb_control,
 )
+
+__version__ = "2026.12.02.1314"
 
 LOG = logging.getLogger("apt_repo")
 
@@ -688,6 +691,10 @@ def _render_releases_json(
     payload = {
         "schema_version": 1,
         "generated_at": now_iso,
+        "generator": {
+            "deb_utils": DEB_UTILS_VERSION,
+            "apt_repo": __version__,
+        },
         "apt_suite": apt_cfg.suite,
         "apt_component": apt_cfg.component,
         "https_url": https_url,
@@ -1131,6 +1138,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse CLI arguments."""
     parser = argparse.ArgumentParser(
         description="Build a classic Debian/Ubuntu APT repository (pool/ + dists/) from .deb files."
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__} (deb_utils {DEB_UTILS_VERSION})",
     )
     parser.add_argument("--config", type=pathlib.Path, default=None, help="Path to config.toml.")
     parser.add_argument(

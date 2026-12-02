@@ -8,12 +8,15 @@ import email.message
 import gzip
 import hashlib
 import io
+import json
 import lzma
 import os
 import pathlib
+import re
 import shutil
 import signal
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -1590,6 +1593,50 @@ class OrchestrationAndCliTests(unittest.TestCase):
             self.assertIn("Package: linux-firmware-legacy-obsolete", amd64_pkgs)
             self.assertIn("Package: linux-firmware-legacy", amd64_pkgs)
             self.assertIn("pool/main/l/linux-firmware-legacy/", amd64_pkgs)
+
+    def test_version_constants_cli_and_releases_generator(self) -> None:
+        """Verify __version__ format, --version CLI flags, and releases.json generator block."""
+        version_re = re.compile(r"^\d{4}\.\d{2}\.\d{2}\.\d{4}$")
+        self.assertRegex(deb_utils.__version__, version_re)
+        self.assertRegex(repack.__version__, version_re)
+        self.assertRegex(apt_repo.__version__, version_re)
+
+        repo_root = pathlib.Path(__file__).resolve().parent.parent
+        deb_utils_proc = subprocess.run(
+            [sys.executable, str(repo_root / "deb_utils.py"), "--version"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(deb_utils_proc.returncode, 0, deb_utils_proc.stderr)
+        self.assertEqual(deb_utils_proc.stdout.strip(), f"deb_utils.py {deb_utils.__version__}")
+
+        for script, mod in (("repack.py", repack), ("apt_repo.py", apt_repo)):
+            proc = subprocess.run(
+                [sys.executable, str(repo_root / script), "--version"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(
+                proc.stdout.strip(),
+                f"{script} {mod.__version__} (deb_utils {deb_utils.__version__})",
+            )
+
+        manifest = json.loads(
+            apt_repo._render_releases_json(
+                apt_cfg=deb_utils.AptConfig(),
+                kept_entries=[],
+            )
+        )
+        self.assertEqual(
+            manifest["generator"],
+            {
+                "deb_utils": deb_utils.__version__,
+                "apt_repo": apt_repo.__version__,
+            },
+        )
 
 
 if __name__ == "__main__":
