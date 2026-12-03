@@ -352,7 +352,9 @@ def _render_index_html(
         meta_lines: list[str] = []
         if key_meta:
             if key_meta.get("fingerprint"):
-                meta_lines.append(f'Fingerprint: <code>{html.escape(key_meta["fingerprint"])}</code>')
+                fp = key_meta["fingerprint"]
+                formatted_fp = " ".join(fp[i : i + 4] for i in range(0, len(fp), 4))
+                meta_lines.append(f"OpenPGP Fingerprint: <code>{html.escape(formatted_fp)}</code>")
             if key_meta.get("key_gpg_sha256"):
                 meta_lines.append(
                     f'SHA-256 (<code>key.gpg</code>): <code>{html.escape(key_meta["key_gpg_sha256"])}</code>'
