@@ -266,36 +266,49 @@ def _render_index_html(
     series_summary = " / ".join(sorted(set(kernel_series_found))) or "5.15 / 6.8 / 7.0"
     total_pkg_count = len(kept_entries)
 
+    keyring_name = "dont-stop-me-now-archive-keyring.gpg"
+
     def _apt_block(
         url: str,
         verify_sha256: str | None = None,
         use_signed_by: bool = False,
     ) -> tuple[str, str]:
         if has_gpg and use_signed_by:
-            keyring_path = f"/etc/apt/keyrings/{apt_cfg.origin}.gpg"
+            keyring_path = f"/etc/apt/keyrings/{keyring_name}"
             src = f"deb [signed-by={keyring_path}] {url} {suite} {component}"
         elif has_gpg:
-            keyring_path = f"/etc/apt/trusted.gpg.d/{apt_cfg.origin}.gpg"
+            keyring_path = f"/etc/apt/trusted.gpg.d/{keyring_name}"
             src = f"deb {url} {suite} {component}"
         else:
             keyring_path = ""
             src = f"deb [trusted=yes] {url} {suite} {component}"
 
         if has_gpg:
-            prep_dir = "mkdir -p /etc/apt/keyrings && " if use_signed_by else ""
-            if verify_sha256:
-                key_cmd = (
-                    f"wget -qO /tmp/{apt_cfg.origin}.gpg {url}/key.gpg && "
-                    f'echo "{verify_sha256}  /tmp/{apt_cfg.origin}.gpg" | sha256sum -c - && '
-                    f"{prep_dir}install -m 644 /tmp/{apt_cfg.origin}.gpg {keyring_path}"
-                )
-            else:
-                key_cmd = f"{prep_dir}wget -qO {keyring_path} {url}/key.gpg"
+            fetch_cmd = (
+                f'curl -fsSL -o "$TEMP_KEYRING" \\\n  {url}/key.gpg \\\n'
+                if url.startswith("https://")
+                else f'wget -qO "$TEMP_KEYRING" \\\n  {url}/key.gpg \\\n'
+            )
+            key_check = (
+                f'  && echo "{verify_sha256}  $TEMP_KEYRING" \\\n'
+                "    | sha256sum -c - \\\n"
+                if verify_sha256
+                else ""
+            )
+            prep_dir = "  && install -d -m 0755 /etc/apt/keyrings \\\n" if use_signed_by else ""
             cmd = (
-                f"{key_cmd}\n"
-                f'echo "{src}" > /etc/apt/sources.list.d/{apt_cfg.origin}.list\n'
-                "apt-get update\n"
-                "apt-get install linux-image-legacy-6.8     # or 7.0 / 5.15 (-full for extra/GPU)\n"
+                "TEMP_KEYRING=$(mktemp) && \\\n"
+                f"{fetch_cmd}"
+                f"{key_check}"
+                f"{prep_dir}"
+                f'  && install -m 0644 "$TEMP_KEYRING" \\\n'
+                f"    {keyring_path} \\\n"
+                f'  && echo "{src}" \\\n'
+                f"    > /etc/apt/sources.list.d/{apt_cfg.origin}.list \\\n"
+                "  && apt-get update \\\n"
+                "  && apt-get install linux-image-legacy-6.8; \\\n"
+                'rm -f "$TEMP_KEYRING"\n'
+                "# Or 7.0 / 5.15 (append -full for extra/GPU modules)\n"
                 "# Optional: apt-get install linux-headers-legacy-6.8   # static build tools\n"
                 "# Optional: apt-get install linux-firmware-legacy      # replaces distro firmware"
             )
@@ -317,11 +330,13 @@ def _render_index_html(
         http_src, http_cmd = _apt_block(http_url, verify_sha256=key_gpg_sha, use_signed_by=False)
         https_src, https_cmd = _apt_block(https_url, verify_sha256=key_gpg_sha, use_signed_by=True)
         apt_config_html = (
-            "<p><strong>Option 1 — Plain HTTP</strong> "
-            "(Debian 7 / Ubuntu 12.04 with legacy GnuTLS, and TLS-filtered networks):</p>\n"
+            "<h3>Option 1 — Plain HTTP (Debian 7, Ubuntu 12.04, outdated CA stores)</h3>\n"
+            "<p>Use plain HTTP when your system's current CA bundle or legacy GnuTLS cannot verify modern HTTPS endpoints yet. "
+            "Package authenticity is still verified by the RSA-4096 GPG signature and pinned SHA-256 key checksum "
+            f'(verify the checksum independently against <a href="{html.escape(apt_cfg.homepage, quote=True)}">GitHub over HTTPS</a> if downloading the key over HTTP).</p>\n'
             f"<pre>{html.escape(http_cmd)}</pre>\n"
-            "<p><strong>Option 2 — HTTPS</strong> "
-            "(Debian 8+ / Ubuntu 14.04+ / Linux Mint; requires <code>apt-transport-https</code> on Debian &le; 9 / Ubuntu &le; 16.04):</p>\n"
+            "<h3>Option 2 — HTTPS with <code>signed-by</code> (Debian 9+, Ubuntu 16.04+)</h3>\n"
+            "<p>Use HTTPS with scoped keyring verification on systems that already support TLS 1.2+ and <code>signed-by=</code>:</p>\n"
             f"<pre>{html.escape(https_cmd)}</pre>\n"
         )
         source_lines_html = (
@@ -366,6 +381,7 @@ def _render_index_html(
     footer_html = (
         "<hr>\n"
         "<footer><p>"
+        'More projects: <a href="https://dont-stop-me-now.com/">dont-stop-me-now.com</a> · '
         + (f'Project: <a href="{homepage}">{homepage}</a> · ' if apt_cfg.homepage else "")
         + f"&copy; {year} {author_html}. Packaging tools: MIT License.</p>\n"
         "<p>Kernel binaries are unmodified upstream Ubuntu kernels (GPL-2.0, with the Linux "

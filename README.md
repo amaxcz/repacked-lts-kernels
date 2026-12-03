@@ -27,22 +27,47 @@ Legacy `amd64` Debian (`7–11`), Ubuntu (`12.04–20.04`), and Linux Mint syste
 
 ## Quick Start (TL;DR)
 
-Signed with an **RSA-4096** GPG key (compatible with `gpgv 1.4` on Debian 7) and served over plain HTTP so it works out of the box without `apt-transport-https` or TLS 1.2/ECDSA issues:
+Signed with the shared **RSA-4096** GPG key (`dont-stop-me-now-archive-keyring.gpg`, compatible with `gpgv 1.4` on Debian 7).
+
+### Option 1 — Plain HTTP (Debian 7–8, Ubuntu 12.04–14.04, outdated CA stores)
+
+Works when your system's current CA bundle, `curl`, or legacy GnuTLS cannot verify modern HTTPS endpoints. The key is verified against its pinned SHA-256 checksum, and `apt-get` verifies the RSA-4096 `InRelease` signature and `.deb` SHA-256 hashes:
 
 ```bash
-wget -qO /tmp/repacked-lts-kernels.gpg \
-  http://repacked-lts-kernels.dont-stop-me-now.com/key.gpg
-echo "ca2a9ab1ee02ddc9d0509c47af728d054a29989bcddd2d69f2dacc7b4c7c9e72  /tmp/repacked-lts-kernels.gpg" \
-  | sha256sum -c - \
-  && install -m 0644 /tmp/repacked-lts-kernels.gpg /etc/apt/trusted.gpg.d/repacked-lts-kernels.gpg
-echo "deb http://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
-  > /etc/apt/sources.list.d/repacked-lts-kernels.list
-apt-get update
-apt-get -s install linux-image-legacy-6.8   # optional dry-run to preview changes
-apt-get install linux-image-legacy-6.8      # recommended default; or 7.0 (Ubuntu 26.04 GA) / 5.15; append -full for extra/GPU modules
+TEMP_KEYRING=$(mktemp) && \
+wget -qO "$TEMP_KEYRING" \
+  http://repacked-lts-kernels.dont-stop-me-now.com/key.gpg \
+  && echo "f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02  $TEMP_KEYRING" \
+    | sha256sum -c - \
+  && install -m 0644 "$TEMP_KEYRING" \
+    /etc/apt/trusted.gpg.d/dont-stop-me-now-archive-keyring.gpg \
+  && echo "deb http://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
+    > /etc/apt/sources.list.d/repacked-lts-kernels.list \
+  && apt-get update \
+  && apt-get install linux-image-legacy-6.8; \
+rm -f "$TEMP_KEYRING"
+# Or 7.0 (Ubuntu 26.04 GA) / 5.15 (append -full for extra/GPU modules)
 # Optional:
 apt-get install linux-headers-legacy-6.8    # ABI-matched headers with static host build tools
 apt-get install linux-firmware-legacy       # uncompressed Resolute + Jammy obsolete firmware (replaces distro firmware)
+```
+
+### Option 2 — HTTPS with `signed-by` (Debian 9+, Ubuntu 16.04+)
+
+```bash
+TEMP_KEYRING=$(mktemp) && \
+curl -fsSL -o "$TEMP_KEYRING" \
+  https://repacked-lts-kernels.dont-stop-me-now.com/key.gpg \
+  && echo "f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02  $TEMP_KEYRING" \
+    | sha256sum -c - \
+  && install -d -m 0755 /etc/apt/keyrings \
+  && install -m 0644 "$TEMP_KEYRING" \
+    /etc/apt/keyrings/dont-stop-me-now-archive-keyring.gpg \
+  && echo "deb [signed-by=/etc/apt/keyrings/dont-stop-me-now-archive-keyring.gpg] https://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
+    > /etc/apt/sources.list.d/repacked-lts-kernels.list \
+  && apt-get update \
+  && apt-get install linux-image-legacy-6.8; \
+rm -f "$TEMP_KEYRING"
 ```
 
 ### Available Metapackages
@@ -54,12 +79,10 @@ apt-get install linux-firmware-legacy       # uncompressed Resolute + Jammy obso
 | `linux-headers-legacy-{5.15,6.8,7.0}` | Kernel headers + static tools | Host tools (`fixdep`, `modpost`, `objtool`, `sign-file`) statically linked; compatible target `gcc` still required |
 | `linux-firmware-legacy` | Hardware firmware (all series) | Optional; uncompressed `/lib/firmware/` (`Resolute` + `Jammy` obsolete), replaces distro `linux-firmware` / `firmware-*` |
 
-*(On newer hosts with `signed-by=`, use `https://repacked-lts-kernels.dont-stop-me-now.com` and install `key.gpg` into `/etc/apt/keyrings/` after checking its SHA-256 above.)*
-
 Key verification checksums (pinned here over GitHub HTTPS):
-- **OpenPGP Fingerprint:** `5447 1767 FC36 9532 BD10 EBB1 B4F1 4433 DB18 9AF1`
-- **SHA-256 (`key.gpg`):** `ca2a9ab1ee02ddc9d0509c47af728d054a29989bcddd2d69f2dacc7b4c7c9e72`
-- **SHA-256 (`key.asc`):** `3c3af636301234e94b16d192d6b498a58533158842fb1428424cc038635194e1`
+- **OpenPGP Fingerprint:** `8DDA A69F DE6C 2B8A 76D1 EEBC 6C97 03C9 87E8 BE47`
+- **SHA-256 (`key.gpg`):** `f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02`
+- **SHA-256 (`key.asc`):** `d7f3f0da42ddedc9c8b162523a2f893e838877f5a7d138b191c867c39dee47a5`
 
 > [!NOTE]
 > **Unsigned / local mirrors:** Official builds at `repacked-lts-kernels.dont-stop-me-now.com` publish signed `Release.gpg` and `InRelease` metadata. If you run an unsigned local mirror or fork without `GPG_PRIVATE_KEY`, add `[trusted=yes]` (see note #4 below for `APT::Get::AllowUnauthenticated`).
@@ -357,7 +380,7 @@ Everything runs without a dedicated build server or third-party Python dependenc
    ```
    Once published, clients verify signatures via `key.gpg` (binary keyring in `/etc/apt/trusted.gpg.d/`) or `key.asc` (`apt-key add -`):
    ```bash
-   wget -qO /etc/apt/trusted.gpg.d/repacked-lts-kernels.gpg \
+   wget -qO /etc/apt/trusted.gpg.d/dont-stop-me-now-archive-keyring.gpg \
      http://repacked-lts-kernels.dont-stop-me-now.com/key.gpg
    echo "deb http://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
      > /etc/apt/sources.list.d/repacked-lts-kernels.list
@@ -397,3 +420,5 @@ VERIFIED_AUTHENTICATED: 1 kernel image(s) and 6025 .ko modules in 5.15-lts (5.15
 ---
 
 If this project saved an old server for you, feel free to leave a star on GitHub — compatibility reports and bug reports in Issues are always welcome.
+
+More projects: [dont-stop-me-now.com](https://dont-stop-me-now.com/)
