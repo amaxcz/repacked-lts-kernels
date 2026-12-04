@@ -738,6 +738,10 @@ class DebRepackAndAptRepoTests(unittest.TestCase):
             self.assertNotIn("linux-image-6.8.0-48-generic-legacy", parsed)
             self.assertTrue((repo_dir / "llms.txt").is_file())
             self.assertTrue((repo_dir / "robots.txt").is_file())
+            self.assertIn(
+                "Content-Signal: ai-train=no, search=yes, ai-input=yes",
+                (repo_dir / "robots.txt").read_text(encoding="utf-8"),
+            )
             self.assertTrue((repo_dir / "sitemap.xml").is_file())
             self.assertIn("linux-image-legacy-6.8-full", (repo_dir / "llms.txt").read_text(encoding="utf-8"))
 

@@ -645,7 +645,12 @@ def _render_discovery_files(
         *pkg_lines,
         "",
     ]
-    robots_txt = f"User-agent: *\nAllow: /\nSitemap: {https_url}/sitemap.xml\n"
+    robots_txt = (
+        "User-agent: *\n"
+        "Content-Signal: ai-train=no, search=yes, ai-input=yes\n"
+        "Allow: /\n"
+        f"Sitemap: {https_url}/sitemap.xml\n"
+    )
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
