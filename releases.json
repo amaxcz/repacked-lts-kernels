@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-05T15:01:42Z",
+  "generator": {
+    "deb_utils": "2026.12.02.1314",
+    "apt_repo": "2026.12.02.1314"
+  },
+  "apt_suite": "legacy",
+  "apt_component": "main",
+  "https_url": "https://repacked-lts-kernels.dont-stop-me-now.com",
+  "openpgp_fingerprint": "8DDAA69FDE6C2B8A76D1EEBC6C9703C987E8BE47",
+  "key_gpg_sha256": "f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02",
+  "series": [
+    {
+      "series": "",
+      "abi": null,
+      "repacked_version": "20260319.git217ca6e4-0ubuntu3.1+amaxcz.20261202.0122",
+      "upstream_version": "20260319.git217ca6e4-0ubuntu3.1",
+      "meta_package": "linux-image-legacy-",
+      "full_meta_package": "linux-image-legacy--full",
+      "packages": [
+        {
+          "package": "linux-firmware-amd-graphics-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu3.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 12365444,
+          "sha256": "3110ec732e7b4a6dc30cc89a17457905cbaacf1af4173642049795cb0d9ba628",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-amd-graphics-legacy_20260319.git217ca6e4-0ubuntu3.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-amd-graphics-legacy_20260319.git217ca6e4-0ubuntu3.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-amd-misc-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 245470,
+          "sha256": "106af6dd09ae2eb48947eb1c1f4e02dbf91dac768f764f6726459426243d5d9b",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-amd-misc-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-amd-misc-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-broadcom-wireless-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 5198766,
+          "sha256": "c585632feb84b3a90c5b39e146b4f550e4198d1d8a3eb4bf9b48cf32336ad6ba",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-broadcom-wireless-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-broadcom-wireless-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-intel-graphics-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 10130240,
+          "sha256": "fddaa0385dcf54696c15c78a40ba9aede7cb0a29a5a08cf2e7990d3712e3a372",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-intel-graphics-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-intel-graphics-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-intel-misc-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 4084804,
+          "sha256": "1b004fcdf333398fe6f05acd24c6ac80a9cf8a6095930a4bc215bcb8e728c2e9",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-intel-misc-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-intel-misc-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-intel-wireless-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 21221618,
+          "sha256": "b8340b7fc9847f421c9e22d61ba1da447b52b4f570357c8e6a3e286bf192f9ea",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-intel-wireless-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-intel-wireless-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-legacy",
+          "version": "20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 1544,
+          "sha256": "24c0694d2f046249df8fe1f5c02065f57c61efbac3d1d9769b33218d01b6518c",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-legacy_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-legacy_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-legacy-obsolete-1",
+          "version": "20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 16623800,
+          "sha256": "e4951a8186a782a6fd227a520b86e34bea6bdc202e346b9d33eaa306ac608cbf",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-1_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-1_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-legacy-obsolete-2",
+          "version": "20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 5706562,
+          "sha256": "71f9992c738f8e8a1f7138f83371411b2221817e0da4be1f44e43d7a47488de6",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-2_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-2_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-legacy-obsolete-3",
+          "version": "20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 85140696,
+          "sha256": "e4305a997938665889469402026d5e4f220904bd076c7973c13309166606ec69",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-3_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-3_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-legacy-obsolete-4",
+          "version": "20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 23662172,
+          "sha256": "a81392c6a9e1cceffd27394dbdbb56a3e419657e81ebce608caa0c803b236c2a",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-4_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-4_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-marvell-prestera-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 32866556,
+          "sha256": "5f3a1134b2094be75b025f077564c04afdee221ea2386a817fb754a72bfd8948",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-marvell-prestera-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-marvell-prestera-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-marvell-wireless-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 3486378,
+          "sha256": "cdda97c7f8aab09eb21c8b18ad868c30220c6f58cc5e2108b9d87822083ea7c5",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-marvell-wireless-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-marvell-wireless-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-mediatek-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 23529186,
+          "sha256": "ab0642cd706dbcc880a57d5bb871a422fe30082ba0b6b05aaeff6fe4e1b4a493",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-mediatek-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-mediatek-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-mellanox-spectrum-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 61980420,
+          "sha256": "b9e3a760f4a804751f646f9f23327a235e7665c17b42f3a930f6cee5eb4cba1d",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-mellanox-spectrum-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-mellanox-spectrum-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-misc-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu2.2+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 14231864,
+          "sha256": "b50c72b6e0432638715107a39c80d14d477fea7aba8890f0af7fec2310103b59",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-misc-legacy_20260319.git217ca6e4-0ubuntu2.2+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-misc-legacy_20260319.git217ca6e4-0ubuntu2.2+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-netronome-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 986514,
+          "sha256": "4fada01fa81c34dfff886ffb92b09a6e62f9e12460bb98ae244a9be8566e0c3d",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-netronome-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-netronome-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-nvidia-graphics-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 98624078,
+          "sha256": "7862bdc2cbe8a4de4d8656773971b5cd2b0efbc97f72a33f4ed53b10693c38e0",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-nvidia-graphics-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-nvidia-graphics-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-qlogic-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 4544992,
+          "sha256": "dcb3a7ac55c9777d3d76051f2d7f87c17d266f69adb832bfd76ba4eef7ff9c81",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-qlogic-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-qlogic-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-qualcomm-graphics-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 5857220,
+          "sha256": "0d02a3314e853b1b5eff7b00f51066e84e54d17794ff012b1fabc8de318a2de3",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-graphics-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-graphics-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-qualcomm-misc-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 88477118,
+          "sha256": "8cc44e335739c073e58e16fc6074d72ef3e6438b59d99d0575cb528d80bda44b",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-misc-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-misc-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-qualcomm-wireless-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 30180356,
+          "sha256": "1067cc1517e1f41ee07f695ade64651ece7edcd02907f853e31c962a84aa1a1b",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-wireless-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-wireless-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb"
+        },
+        {
+          "package": "linux-firmware-realtek-legacy",
+          "version": "20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122",
+          "architecture": "all",
+          "size": 3079346,
+          "sha256": "3752049956525597279085e38f664109cdadeae7157615bc085820a1478c4361",
+          "filename": "pool/main/l/linux-firmware-legacy/linux-firmware-realtek-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-firmware-legacy/linux-firmware-realtek-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb"
+        }
+      ]
+    },
+    {
+      "series": "5.15",
+      "abi": "5.15.0-204-generic",
+      "repacked_version": "5.15.0-204.214+amaxcz.20261201.2226",
+      "upstream_version": "5.15.0-204.214",
+      "meta_package": "linux-image-legacy-5.15",
+      "full_meta_package": "linux-image-legacy-5.15-full",
+      "packages": [
+        {
+          "package": "linux-headers-5.15.0-204-generic-legacy",
+          "version": "5.15.0-204.214+amaxcz.20261201.2226",
+          "architecture": "amd64",
+          "size": 7654802,
+          "sha256": "a22eb47ea47d933505bc6ad208f2f6310015b982f72a9d59760c24d369d85a62",
+          "filename": "pool/main/l/linux/linux-headers-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2226_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-headers-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2226_amd64.deb"
+        },
+        {
+          "package": "linux-headers-5.15.0-204-legacy",
+          "version": "5.15.0-204.214+amaxcz.20261201.2226",
+          "architecture": "all",
+          "size": 12128628,
+          "sha256": "095eaf4bdd6bf5bf00c58c7a52045bc2ab386a7b6c812e42c7ad334627627777",
+          "filename": "pool/main/l/linux/linux-headers-5.15.0-204-legacy_5.15.0-204.214+amaxcz.20261201.2226_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-headers-5.15.0-204-legacy_5.15.0-204.214+amaxcz.20261201.2226_all.deb"
+        },
+        {
+          "package": "linux-headers-legacy-5.15",
+          "version": "5.15.0-204.214+amaxcz.20261201.2226",
+          "architecture": "amd64",
+          "size": 1134,
+          "sha256": "ecca7508e4f559e703e4f57a686fa00948876399605f232fe31225bd71eab63c",
+          "filename": "pool/main/l/linux-legacy-meta/linux-headers-legacy-5.15_5.15.0-204.214+amaxcz.20261201.2226_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-headers-legacy-5.15_5.15.0-204.214+amaxcz.20261201.2226_amd64.deb"
+        },
+        {
+          "package": "linux-image-5.15.0-204-generic-legacy",
+          "version": "5.15.0-204.214+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 11590890,
+          "sha256": "c346aaa642a4b9f0d150941ee28691cfdd447d3e3566f7a6474cc3cf0ad289b4",
+          "filename": "pool/main/l/linux/linux-image-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-image-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-image-legacy-5.15",
+          "version": "5.15.0-204.214+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 1124,
+          "sha256": "82c125a5bc5769c69d0f24c20d398416040cc0fcea1c2ba51f6549a6e520dd48",
+          "filename": "pool/main/l/linux-legacy-meta/linux-image-legacy-5.15_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-image-legacy-5.15_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-image-legacy-5.15-full",
+          "version": "5.15.0-204.214+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 1174,
+          "sha256": "fd0e95caac9da75571620f013443066d089c9b0b319ed2fa5d8336bc98b35c29",
+          "filename": "pool/main/l/linux-legacy-meta/linux-image-legacy-5.15-full_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-image-legacy-5.15-full_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-modules-5.15.0-204-generic-legacy",
+          "version": "5.15.0-204.214+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 20651684,
+          "sha256": "e9a5f7963601fbcca8fc10b2f6d493f3bc01012f2afe7e6a893098e9ff5dd226",
+          "filename": "pool/main/l/linux/linux-modules-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-modules-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-modules-extra-5.15.0-204-generic-legacy",
+          "version": "5.15.0-204.214+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 57379016,
+          "sha256": "8e9514df2912d7b83211826b0fe9ab942cc3dc4810213be7b27e059b8597b33b",
+          "filename": "pool/main/l/linux/linux-modules-extra-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-modules-extra-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb"
+        }
+      ]
+    },
+    {
+      "series": "6.8",
+      "abi": "6.8.0-151-generic",
+      "repacked_version": "6.8.0-151.151+amaxcz.20261201.2226",
+      "upstream_version": "6.8.0-151.151",
+      "meta_package": "linux-image-legacy-6.8",
+      "full_meta_package": "linux-image-legacy-6.8-full",
+      "packages": [
+        {
+          "package": "linux-headers-6.8.0-151-generic-legacy",
+          "version": "6.8.0-151.151+amaxcz.20261201.2226",
+          "architecture": "amd64",
+          "size": 6480728,
+          "sha256": "cf7b363ecc0fa91032f6b608195516551d4468e168cb22aeacb248b42a740cfb",
+          "filename": "pool/main/l/linux/linux-headers-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2226_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-headers-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2226_amd64.deb"
+        },
+        {
+          "package": "linux-headers-6.8.0-151-legacy",
+          "version": "6.8.0-151.151+amaxcz.20261201.2226",
+          "architecture": "all",
+          "size": 13435576,
+          "sha256": "14132e7b0418104fec3c17184bbffb37235a078c322abc840bafb6be56a757ef",
+          "filename": "pool/main/l/linux/linux-headers-6.8.0-151-legacy_6.8.0-151.151+amaxcz.20261201.2226_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-headers-6.8.0-151-legacy_6.8.0-151.151+amaxcz.20261201.2226_all.deb"
+        },
+        {
+          "package": "linux-headers-legacy-6.8",
+          "version": "6.8.0-151.151+amaxcz.20261201.2226",
+          "architecture": "amd64",
+          "size": 1136,
+          "sha256": "b392c608a60356618973c812a278201d7f86f8559f24e8d3df1df1811d1eac95",
+          "filename": "pool/main/l/linux-legacy-meta/linux-headers-legacy-6.8_6.8.0-151.151+amaxcz.20261201.2226_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-headers-legacy-6.8_6.8.0-151.151+amaxcz.20261201.2226_amd64.deb"
+        },
+        {
+          "package": "linux-image-6.8.0-151-generic-legacy",
+          "version": "6.8.0-151.151+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 14882204,
+          "sha256": "51a48be5c66950261a39c20d9345c0c5b69190ad987e5ca6e595e93e17a32ae6",
+          "filename": "pool/main/l/linux/linux-image-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-image-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-image-legacy-6.8",
+          "version": "6.8.0-151.151+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 1126,
+          "sha256": "048f4427113daa622bc1df74b19b69057390bc393f02d4624761b361a592d341",
+          "filename": "pool/main/l/linux-legacy-meta/linux-image-legacy-6.8_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-image-legacy-6.8_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-image-legacy-6.8-full",
+          "version": "6.8.0-151.151+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 1176,
+          "sha256": "aed8d1bd4606b2fc930001d4a33d50b930306f320d25e68eeede85fb53009974",
+          "filename": "pool/main/l/linux-legacy-meta/linux-image-legacy-6.8-full_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-image-legacy-6.8-full_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-modules-6.8.0-151-generic-legacy",
+          "version": "6.8.0-151.151+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 23667658,
+          "sha256": "5b4e61163ecc968b2f75bba07d5cfe298a28d0305d494be9f023ae57a14d22e9",
+          "filename": "pool/main/l/linux/linux-modules-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-modules-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-modules-extra-6.8.0-151-generic-legacy",
+          "version": "6.8.0-151.151+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 70190050,
+          "sha256": "37362eb22d0579e7e75e9672919753e49c12c518b8167b33862f515d1e1f21da",
+          "filename": "pool/main/l/linux/linux-modules-extra-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-modules-extra-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb"
+        }
+      ]
+    },
+    {
+      "series": "7.0",
+      "abi": "7.0.0-44-generic",
+      "repacked_version": "7.0.0-44.44+amaxcz.20261201.2228",
+      "upstream_version": "7.0.0-44.44",
+      "meta_package": "linux-image-legacy-7.0",
+      "full_meta_package": "linux-image-legacy-7.0-full",
+      "packages": [
+        {
+          "package": "linux-headers-7.0.0-44-generic-legacy",
+          "version": "7.0.0-44.44+amaxcz.20261201.2228",
+          "architecture": "amd64",
+          "size": 6895318,
+          "sha256": "c0c43362d97b3ba622577871464b5842e4b90644cdc76fbc55aeb4b16714b31a",
+          "filename": "pool/main/l/linux/linux-headers-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2228_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-headers-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2228_amd64.deb"
+        },
+        {
+          "package": "linux-headers-7.0.0-44-legacy",
+          "version": "7.0.0-44.44+amaxcz.20261201.2228",
+          "architecture": "all",
+          "size": 14706992,
+          "sha256": "7764cd96b8233cc78c23bebb456d4557c9619e1ac2b0663539c0f63ef25ba1ca",
+          "filename": "pool/main/l/linux/linux-headers-7.0.0-44-legacy_7.0.0-44.44+amaxcz.20261201.2228_all.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-headers-7.0.0-44-legacy_7.0.0-44.44+amaxcz.20261201.2228_all.deb"
+        },
+        {
+          "package": "linux-headers-legacy-7.0",
+          "version": "7.0.0-44.44+amaxcz.20261201.2228",
+          "architecture": "amd64",
+          "size": 1136,
+          "sha256": "13f9252eaa138d5f03ac2d04641a883d3d4c51f391779cede20115f99dd25a72",
+          "filename": "pool/main/l/linux-legacy-meta/linux-headers-legacy-7.0_7.0.0-44.44+amaxcz.20261201.2228_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-headers-legacy-7.0_7.0.0-44.44+amaxcz.20261201.2228_amd64.deb"
+        },
+        {
+          "package": "linux-image-7.0.0-44-generic-legacy",
+          "version": "7.0.0-44.44+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 17076004,
+          "sha256": "10fc953ededf14cb31e4b5dd56820f95e32cf3dff703424f4062b04921508738",
+          "filename": "pool/main/l/linux/linux-image-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-image-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-image-legacy-7.0",
+          "version": "7.0.0-44.44+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 1118,
+          "sha256": "a67522d9020a75974e6945b1def8184f2a4ad1cd7bb0f764e56d75af1a12bba5",
+          "filename": "pool/main/l/linux-legacy-meta/linux-image-legacy-7.0_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-image-legacy-7.0_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-image-legacy-7.0-full",
+          "version": "7.0.0-44.44+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 1182,
+          "sha256": "00303ecc1f8338f68cf95c613c9ee7933d28b8f576311b19bc300e5819ab4bf7",
+          "filename": "pool/main/l/linux-legacy-meta/linux-image-legacy-7.0-full_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux-legacy-meta/linux-image-legacy-7.0-full_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-modules-7.0.0-44-generic-legacy",
+          "version": "7.0.0-44.44+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 50278678,
+          "sha256": "5dd0bcf0a0dd260ac1c3bac021089c3223709f7f7cdf0c813f5b9138baf9738e",
+          "filename": "pool/main/l/linux/linux-modules-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-modules-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-modules-extra-7.0.0-44-generic-legacy",
+          "version": "7.0.0-44.44+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 27507902,
+          "sha256": "1c8ac193085c3da110add15e7f43580f1d967c6de10b086ac3bbcaf3562675a3",
+          "filename": "pool/main/l/linux/linux-modules-extra-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-modules-extra-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb"
+        },
+        {
+          "package": "linux-modules-gpu-7.0.0-44-generic-legacy",
+          "version": "7.0.0-44.44+amaxcz.20261201.2222",
+          "architecture": "amd64",
+          "size": 27226670,
+          "sha256": "c249b6468115716c294880ae3d41a86e2b8bb887754d126778f963c58902ee74",
+          "filename": "pool/main/l/linux/linux-modules-gpu-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb",
+          "url": "https://repacked-lts-kernels.dont-stop-me-now.com/pool/main/l/linux/linux-modules-gpu-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb"
+        }
+      ]
+    }
+  ],
+  "tracker_revision": "f9da293315504d479642a5bb83f41a9b44ce99e1",
+  "cve_report_generated_at": "2026-12-05T15:04:12Z",
+  "cve_summary": {
+    "5.15": {
+      "fixed": 8779,
+      "not-affected": 10598,
+      "vulnerable": 3405,
+      "crit_high_open": 0,
+      "fix-available": 0,
+      "investigating": 21,
+      "deferred": 42,
+      "unknown": 0
+    },
+    "6.8": {
+      "fixed": 9849,
+      "not-affected": 10815,
+      "vulnerable": 2071,
+      "crit_high_open": 0,
+      "fix-available": 0,
+      "investigating": 21,
+      "deferred": 40,
+      "unknown": 49
+    },
+    "7.0": {
+      "fixed": 6243,
+      "not-affected": 10523,
+      "vulnerable": 2303,
+      "crit_high_open": 0,
+      "fix-available": 0,
+      "investigating": 20,
+      "deferred": 28,
+      "unknown": 3728
+    }
+  }
+}

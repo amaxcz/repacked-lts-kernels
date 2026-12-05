@@ -1,0 +1,23 @@
+Origin: repacked-lts-kernels
+Label: Repacked Ubuntu LTS Kernels
+Suite: legacy
+Codename: legacy
+Date: Sat, 05 Dec 2026 15:01:41 UTC
+Architectures: amd64
+Components: main
+Description: Security-patched Ubuntu LTS kernels repackaged with control.tar.gz, data.tar.xz, and uncompressed .ko modules for legacy Debian/Ubuntu.
+MD5Sum:
+ a39119528e3054104c374a42f084416e            47228 main/binary-amd64/Packages
+ 80ddf81cbf6fe1ca17d2f1dc98271dc0             7329 main/binary-amd64/Packages.gz
+ 2e8520c0d717e943663de41c8bd9066a             6596 main/binary-amd64/Packages.xz
+ 9754c54ebdd35e4596bbbe2ddc8f854e              116 main/binary-amd64/Release
+SHA1:
+ 124e2e416f10ee626ee03c2746e0226aff574588            47228 main/binary-amd64/Packages
+ 05e516d96b093fae884b693d7cae55aa77a40306             7329 main/binary-amd64/Packages.gz
+ 21ba7adc20f3755b4f4b41dd3383d8e4e4885a25             6596 main/binary-amd64/Packages.xz
+ 032121aedfb2f7108403e7fdaed76fb0b1708997              116 main/binary-amd64/Release
+SHA256:
+ f93b0809cc491fafc1f7d9ff0f5cf57a18865aa37961d5c0b5669bf064dbc6c5            47228 main/binary-amd64/Packages
+ c476447297248199c7d5826df803222093567955208a9a2ccc8fb7871cf2d4b3             7329 main/binary-amd64/Packages.gz
+ 7ffaa6536573aec8cc22359f1e613781070832008ece5546a8545869b2fb32e5             6596 main/binary-amd64/Packages.xz
+ f4f308e2ceeccea2a65b9d4a0c4768dd3eefbb2d3442df24a1a7b710529a5096              116 main/binary-amd64/Release

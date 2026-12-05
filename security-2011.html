@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="robots" content="index, follow">
+<title>Linux Kernel CVE Tracker (2011) — 5.15 / 6.8 / 7.0 LTS</title>
+<meta name="description" content="Ubuntu 5.15, 6.8, and 7.0 LTS kernel CVE statuses for 2011.">
+<link rel="canonical" href="https://repacked-lts-kernels.dont-stop-me-now.com/security-2011.html">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1240px;margin:2rem auto;padding:0 1rem;line-height:1.45;color:#1f2328}
+code,pre{background:#f4f4f6;padding:2px 5px;border-radius:4px;font-size:.88em}
+.table-wrap{overflow-x:auto;margin-top:1rem}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top;font-size:.92em}
+th{background:#f7f7f9;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0;align-items:center}
+.controls input,.controls select{padding:6px 10px;border:1px solid #ccc;border-radius:4px;font-size:.95em}
+.badge,.prio{display:inline-block;padding:1px 6px;border-radius:4px;font-size:.82em;font-weight:600}
+.st-fixed{background:#dafbe1;color:#116329}.st-not-affected{background:#eaeef2;color:#57606a}
+.st-fix-available{background:#fff8c5;color:#7d4e00}.st-vulnerable{background:#ffebe9;color:#cf222e}
+.st-deferred,.st-investigating,.st-unknown{background:#f6f8fa;color:#57606a}
+.prio-critical{background:#cf222e;color:#fff}.prio-high{background:#ffebe9;color:#cf222e}
+.prio-medium{background:#fff8c5;color:#7d4e00}.prio-low,.prio-negligible{background:#eaeef2;color:#57606a}
+tr[data-p="critical"]{background:#fff5f5}
+.year-nav{display:flex;flex-wrap:wrap;gap:8px;margin:.75rem 0}
+.year-nav a,.year-nav strong{padding:3px 9px;border:1px solid #d0d7de;border-radius:4px;text-decoration:none;font-size:.9em}
+.year-nav strong{background:#1f2328;color:#fff;border-color:#1f2328}
+footer{font-size:.9rem;color:#555;margin-top:1.5rem}
+</style></head>
+<body>
+<h1>Linux Kernel CVE Tracker — 2011</h1>
+<p><a href="security.html">&larr; Security Overview</a> · <a href="./">APT Repository</a> · <a href="security.csv">Download <code>security.csv</code></a> · <a href="https://github.com/amaxcz/repacked-lts-kernels">GitHub</a></p>
+<div class="year-nav"><a href="security-2026.html">2026</a><a href="security-2025.html">2025</a><a href="security-2024.html">2024</a><a href="security-2023.html">2023</a><a href="security-2022.html">2022</a><a href="security-2021.html">2021</a><a href="security-2020.html">2020</a><a href="security-2019.html">2019</a><a href="security-2018.html">2018</a><a href="security-2017.html">2017</a><a href="security-2016.html">2016</a><a href="security-2015.html">2015</a><a href="security-2014.html">2014</a><a href="security-2013.html">2013</a><a href="security-2012.html">2012</a><strong>2011</strong></div>
+<p>Generated: <code>2026-12-05 15:04 UTC</code> · Published 5.15 LTS: <code>5.15.0-204.214</code> · Published 6.8 LTS: <code>6.8.0-151.151</code> · Published 7.0 LTS: <code>7.0.0-44.44</code> · 5.15: <strong>0</strong> fixed, <strong>0</strong> open · 6.8: <strong>0</strong> fixed, <strong>0</strong> open · 7.0: <strong>0</strong> fixed, <strong>0</strong> open.</p>
+<div class="controls"><input id="q" type="search" placeholder="Search CVE ID or description..." size="32"><select id="flt"><option value="all">All statuses</option><option value="open">Open (Vulnerable in any)</option><option value="fixed">Fixed in any</option><option value="ch">Critical / High</option><option value="only70">Fixed in 7.0, Vulnerable in 6.8/5.15</option><option value="only68">Fixed in 6.8, Vulnerable in 5.15</option><option value="only515">Fixed in 5.15, Vulnerable in 6.8</option></select><span id="cnt">Showing 1 CVEs</span></div>
+<div class="table-wrap"><table id="cvetbl"><thead><tr><th>CVE</th><th>Published</th><th>Priority</th><th>5.15 LTS</th><th>6.8 LTS</th><th>7.0 LTS</th><th>Description</th><th>References</th></tr></thead>
+<tbody><tr id="CVE-2011-1180" data-p="low" data-515="not-affected" data-68="not-affected" data-70="unknown"><td><a href="#CVE-2011-1180"><code>CVE-2011-1180</code></a></td><td>2013-06-08</td><td><span class="prio prio-low">low</span></td><td><span class="badge st-not-affected">Not affected</span><br><small><code>5.13.0-19.19</code></small></td><td><span class="badge st-not-affected">Not affected</span><br><small><code>6.5.0-9.9</code></small></td><td><span class="badge st-unknown">Unknown</span><br><small><code>—</code></small></td><td>Dan Rosenberg discovered that the IRDA subsystem did not correctly check certain field sizes. If a system was using IRDA, a remote attacker could send specially crafted traffic to crash the system or gain root privileges.</td><td><a href="https://ubuntu.com/security/CVE-2011-1180">Ubuntu</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2011-1180">NVD</a> · <a href="https://ubuntu.com/security/notices/USN-1187-1">Ref1</a> · <a href="https://ubuntu.com/security/notices/USN-1189-1">Ref2</a></td></tr></tbody></table></div>
+<hr><footer><p>Status determined via <code>compare_deb_versions()</code> against original Ubuntu package versions.</p></footer>
+<script>
+(function(){var q=document.getElementById('q'),f=document.getElementById('flt'),cnt=document.getElementById('cnt'),rows=document.querySelectorAll('#cvetbl tbody tr');function apply(){var term=q.value.toLowerCase(),fv=f.value,vis=0;for(var i=0;i<rows.length;i++){var r=rows[i],s5=r.dataset['515'],s6=r.dataset['68'],s7=r.dataset['70'],p=r.dataset.p,ok=true;if(fv==='open')ok=(s5==='vulnerable'||s6==='vulnerable'||s7==='vulnerable');else if(fv==='fixed')ok=(s5==='fixed'||s6==='fixed'||s7==='fixed');else if(fv==='ch')ok=(p==='critical'||p==='high');else if(fv==='only70')ok=(s7==='fixed'&&(s6==='vulnerable'||s5==='vulnerable'));else if(fv==='only68')ok=(s6==='fixed'&&s5==='vulnerable');else if(fv==='only515')ok=(s5==='fixed'&&s6==='vulnerable');if(ok&&term)ok=r.textContent.toLowerCase().indexOf(term)!==-1;r.style.display=ok?'':'none';if(ok)vis++;}cnt.textContent='Showing '+vis+' of '+rows.length+' CVEs';}q.addEventListener('input',apply);f.addEventListener('change',apply);})();
+</script>
+</body></html>

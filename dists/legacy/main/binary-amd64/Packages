@@ -1,0 +1,780 @@
+Package: linux-image-5.15.0-204-generic-legacy
+Version: 5.15.0-204.214+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 11495
+Depends: linux-modules-5.15.0-204-generic-legacy (= 5.15.0-204.214+amaxcz.20261201.2222), kmod | module-init-tools, initramfs-tools | linux-initramfs-tool
+Suggests: linux-modules-extra-5.15.0-204-generic-legacy (= 5.15.0-204.214+amaxcz.20261201.2222)
+Conflicts: linux-image-5.15.0-204-generic, linux-image-unsigned-5.15.0-204-generic
+Replaces: linux-image-5.15.0-204-generic, linux-image-unsigned-5.15.0-204-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-image-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb
+Size: 11590890
+MD5sum: 74b417501aeb1543fe54c7dbc0bd3d19
+SHA1: 346799755a9079cd8554022827a0eb7b9c166a24
+SHA256: c346aaa642a4b9f0d150941ee28691cfdd447d3e3566f7a6474cc3cf0ad289b4
+Description: Security-patched Ubuntu LTS kernel image 5.15.0-204-generic for legacy Debian/Ubuntu
+
+Package: linux-image-legacy-5.15
+Version: 5.15.0-204.214+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-image-5.15.0-204-generic-legacy (= 5.15.0-204.214+amaxcz.20261201.2222)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-image-legacy-5.15_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb
+Size: 1124
+MD5sum: b96c583767e50ec85187b586d08b715a
+SHA1: 972b2935dd5f7d8875587bf8de3c18601fda8ae7
+SHA256: 82c125a5bc5769c69d0f24c20d398416040cc0fcea1c2ba51f6549a6e520dd48
+Description: Latest security-patched Ubuntu 5.15 LTS legacy kernel metapackage
+
+Package: linux-image-legacy-5.15-full
+Version: 5.15.0-204.214+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-image-5.15.0-204-generic-legacy (= 5.15.0-204.214+amaxcz.20261201.2222), linux-modules-extra-5.15.0-204-generic-legacy (= 5.15.0-204.214+amaxcz.20261201.2222)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-image-legacy-5.15-full_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb
+Size: 1174
+MD5sum: 5018914b1fec7ede6974584fcd853e97
+SHA1: 3c8445f29c39da3b9eb0a135abf294d61610af8d
+SHA256: fd0e95caac9da75571620f013443066d089c9b0b319ed2fa5d8336bc98b35c29
+Description: Latest security-patched Ubuntu 5.15 LTS legacy kernel + modules-extra metapackage
+
+Package: linux-modules-5.15.0-204-generic-legacy
+Version: 5.15.0-204.214+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 112505
+Depends: kmod | module-init-tools
+Conflicts: linux-modules-5.15.0-204-generic
+Replaces: linux-modules-5.15.0-204-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-modules-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb
+Size: 20651684
+MD5sum: 0c9ae869d7da3930e3b2ba5ab8de5ff4
+SHA1: ced019c1f4d66075bd05ca1b69f37e4c4b5baf4b
+SHA256: e9a5f7963601fbcca8fc10b2f6d493f3bc01012f2afe7e6a893098e9ff5dd226
+Description: Linux kernel modules for 5.15.0-204-generic (uncompressed .ko + fs/nls for legacy systems)
+
+Package: linux-modules-extra-5.15.0-204-generic-legacy
+Version: 5.15.0-204.214+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 339370
+Depends: linux-modules-5.15.0-204-generic-legacy (= 5.15.0-204.214+amaxcz.20261201.2222), kmod | module-init-tools
+Conflicts: linux-modules-extra-5.15.0-204-generic
+Replaces: linux-modules-extra-5.15.0-204-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-modules-extra-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2222_amd64.deb
+Size: 57379016
+MD5sum: c9e0e8ced2b77d3f78fc0d3812a50a17
+SHA1: b5674512126d9ae8ff19b627f4408231f1b8ae6b
+SHA256: 8e9514df2912d7b83211826b0fe9ab942cc3dc4810213be7b27e059b8597b33b
+Description: Extra Linux kernel modules for 5.15.0-204-generic (uncompressed .ko for legacy systems)
+
+Package: linux-image-6.8.0-151-generic-legacy
+Version: 6.8.0-151.151+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 14786
+Depends: linux-modules-6.8.0-151-generic-legacy (= 6.8.0-151.151+amaxcz.20261201.2222), kmod | module-init-tools, initramfs-tools | linux-initramfs-tool
+Suggests: linux-modules-extra-6.8.0-151-generic-legacy (= 6.8.0-151.151+amaxcz.20261201.2222)
+Conflicts: linux-image-6.8.0-151-generic, linux-image-unsigned-6.8.0-151-generic
+Replaces: linux-image-6.8.0-151-generic, linux-image-unsigned-6.8.0-151-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-image-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb
+Size: 14882204
+MD5sum: dc27acd55335aeb98470e1d35c98010e
+SHA1: a0d946ab6fed7a4e10cb5dcdc00736804d0717e6
+SHA256: 51a48be5c66950261a39c20d9345c0c5b69190ad987e5ca6e595e93e17a32ae6
+Description: Security-patched Ubuntu LTS kernel image 6.8.0-151-generic for legacy Debian/Ubuntu
+
+Package: linux-image-legacy-6.8
+Version: 6.8.0-151.151+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-image-6.8.0-151-generic-legacy (= 6.8.0-151.151+amaxcz.20261201.2222)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-image-legacy-6.8_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb
+Size: 1126
+MD5sum: 3a9c53c288aae0d55199b60dbdba834e
+SHA1: f49cacdc47ebf78f018682072a183a0d6de8c571
+SHA256: 048f4427113daa622bc1df74b19b69057390bc393f02d4624761b361a592d341
+Description: Latest security-patched Ubuntu 6.8 LTS legacy kernel metapackage
+
+Package: linux-image-legacy-6.8-full
+Version: 6.8.0-151.151+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-image-6.8.0-151-generic-legacy (= 6.8.0-151.151+amaxcz.20261201.2222), linux-modules-extra-6.8.0-151-generic-legacy (= 6.8.0-151.151+amaxcz.20261201.2222)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-image-legacy-6.8-full_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb
+Size: 1176
+MD5sum: 64cb896e133657232317bfd1f81e88b9
+SHA1: 7eb80c4b337a0cb1098eec90235049ce6997a5d1
+SHA256: aed8d1bd4606b2fc930001d4a33d50b930306f320d25e68eeede85fb53009974
+Description: Latest security-patched Ubuntu 6.8 LTS legacy kernel + modules-extra metapackage
+
+Package: linux-modules-6.8.0-151-generic-legacy
+Version: 6.8.0-151.151+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 141775
+Depends: kmod | module-init-tools
+Conflicts: linux-modules-6.8.0-151-generic
+Replaces: linux-modules-6.8.0-151-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-modules-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb
+Size: 23667658
+MD5sum: b9bd086b7fd2a537744791a81e698554
+SHA1: 492dd66cafb0137bf8dd8747600218311ea96c33
+SHA256: 5b4e61163ecc968b2f75bba07d5cfe298a28d0305d494be9f023ae57a14d22e9
+Description: Linux kernel modules for 6.8.0-151-generic (uncompressed .ko + fs/nls for legacy systems)
+
+Package: linux-modules-extra-6.8.0-151-generic-legacy
+Version: 6.8.0-151.151+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 448240
+Depends: linux-modules-6.8.0-151-generic-legacy (= 6.8.0-151.151+amaxcz.20261201.2222), kmod | module-init-tools
+Conflicts: linux-modules-extra-6.8.0-151-generic
+Replaces: linux-modules-extra-6.8.0-151-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-modules-extra-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2222_amd64.deb
+Size: 70190050
+MD5sum: 48ac41c830a4682c7c6f3abe2374abe2
+SHA1: 6491825f223f9fe0a861cbcb86b630e7b72e5b5a
+SHA256: 37362eb22d0579e7e75e9672919753e49c12c518b8167b33862f515d1e1f21da
+Description: Extra Linux kernel modules for 6.8.0-151-generic (uncompressed .ko for legacy systems)
+
+Package: linux-image-7.0.0-44-generic-legacy
+Version: 7.0.0-44.44+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 16956
+Depends: linux-modules-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222), kmod | module-init-tools, initramfs-tools | linux-initramfs-tool
+Suggests: linux-modules-gpu-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222), linux-modules-extra-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222)
+Conflicts: linux-image-7.0.0-44-generic, linux-image-unsigned-7.0.0-44-generic
+Replaces: linux-image-7.0.0-44-generic, linux-image-unsigned-7.0.0-44-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-image-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb
+Size: 17076004
+MD5sum: caafe4e77ef2761530d3ef99a33b9c3b
+SHA1: f047ca08cd2f4c38d71958d6eea3916ec93dac9a
+SHA256: 10fc953ededf14cb31e4b5dd56820f95e32cf3dff703424f4062b04921508738
+Description: Security-patched Ubuntu LTS kernel image 7.0.0-44-generic for legacy Debian/Ubuntu
+
+Package: linux-image-legacy-7.0
+Version: 7.0.0-44.44+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-image-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-image-legacy-7.0_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb
+Size: 1118
+MD5sum: fa0e96d4292c99db993eb74d56205d91
+SHA1: 4d71abd4ae3879d0461a37b0ba042c777ca3a03b
+SHA256: a67522d9020a75974e6945b1def8184f2a4ad1cd7bb0f764e56d75af1a12bba5
+Description: Latest security-patched Ubuntu 7.0 LTS legacy kernel metapackage
+
+Package: linux-image-legacy-7.0-full
+Version: 7.0.0-44.44+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-image-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222), linux-modules-gpu-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222), linux-modules-extra-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-image-legacy-7.0-full_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb
+Size: 1182
+MD5sum: a082a3caf7732d2c1f3f9d7f569e9114
+SHA1: a0512a2c02b99c5f59593e401c9104142f7ba5a0
+SHA256: 00303ecc1f8338f68cf95c613c9ee7933d28b8f576311b19bc300e5819ab4bf7
+Description: Latest security-patched Ubuntu 7.0 LTS legacy kernel + modules-extra metapackage
+
+Package: linux-modules-7.0.0-44-generic-legacy
+Version: 7.0.0-44.44+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 278418
+Depends: kmod | module-init-tools
+Conflicts: linux-modules-7.0.0-44-generic
+Replaces: linux-modules-7.0.0-44-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-modules-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb
+Size: 50278678
+MD5sum: 06504ffe76f68cfe2ee5ebd45ef0f8ac
+SHA1: a8672389c6ffeb5fca3bb70ef07fc50e748b7964
+SHA256: 5dd0bcf0a0dd260ac1c3bac021089c3223709f7f7cdf0c813f5b9138baf9738e
+Description: Linux kernel modules for 7.0.0-44-generic (uncompressed .ko + fs/nls for legacy systems)
+
+Package: linux-modules-extra-7.0.0-44-generic-legacy
+Version: 7.0.0-44.44+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 189132
+Depends: linux-modules-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222), kmod | module-init-tools
+Conflicts: linux-modules-7.0.0-44-generic
+Replaces: linux-modules-7.0.0-44-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-modules-extra-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb
+Size: 27507902
+MD5sum: d94d53b147fe3f825f1b5fc32d3cf2ac
+SHA1: cd5f5c8ca44c5f91d7b40ac29b796e77cc064f51
+SHA256: 1c8ac193085c3da110add15e7f43580f1d967c6de10b086ac3bbcaf3562675a3
+Description: Extra peripheral kernel modules for 7.0.0-44-generic (uncompressed .ko for legacy systems)
+
+Package: linux-modules-gpu-7.0.0-44-generic-legacy
+Version: 7.0.0-44.44+amaxcz.20261201.2222
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 211963
+Depends: linux-modules-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2222), kmod | module-init-tools
+Conflicts: linux-modules-7.0.0-44-generic
+Replaces: linux-modules-7.0.0-44-generic
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux/linux-modules-gpu-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2222_amd64.deb
+Size: 27226670
+MD5sum: de2552c3c2f79ddc0102092277497d2f
+SHA1: 8f5fadce85726b0c830c1ea8d0ecbdef900135dc
+SHA256: c249b6468115716c294880ae3d41a86e2b8bb887754d126778f963c58902ee74
+Description: GPU, media, and sound kernel modules for 7.0.0-44-generic (uncompressed .ko for legacy systems)
+
+Package: linux-headers-5.15.0-204-legacy
+Version: 5.15.0-204.214+amaxcz.20261201.2226
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 63943
+Depends: coreutils
+Conflicts: linux-headers-5.15.0-204
+Replaces: linux-headers-5.15.0-204
+Section: devel
+Priority: optional
+Filename: pool/main/l/linux/linux-headers-5.15.0-204-legacy_5.15.0-204.214+amaxcz.20261201.2226_all.deb
+Size: 12128628
+MD5sum: 853d38f66ca2721e081e263477f7f103
+SHA1: 4f3593bfb340970ce8c6d32613bc54c547a3f38c
+SHA256: 095eaf4bdd6bf5bf00c58c7a52045bc2ab386a7b6c812e42c7ad334627627777
+Description: Header files related to Linux kernel 5.15.0-204 (legacy dpkg format)
+
+Package: linux-headers-5.15.0-204-generic-legacy
+Version: 5.15.0-204.214+amaxcz.20261201.2226
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 46560
+Depends: linux-headers-5.15.0-204-legacy (= 5.15.0-204.214+amaxcz.20261201.2226), gcc, make
+Conflicts: linux-headers-5.15.0-204-generic
+Replaces: linux-headers-5.15.0-204-generic
+Section: devel
+Priority: optional
+Filename: pool/main/l/linux/linux-headers-5.15.0-204-generic-legacy_5.15.0-204.214+amaxcz.20261201.2226_amd64.deb
+Size: 7654802
+MD5sum: 2a3b723dbc721527a0bf4a1ea937c150
+SHA1: db96bd07bf4751f871c6902e81e5b54255409b27
+SHA256: a22eb47ea47d933505bc6ad208f2f6310015b982f72a9d59760c24d369d85a62
+Description: Linux kernel headers for 5.15.0-204-generic with statically linked host build tools
+
+Package: linux-headers-legacy-5.15
+Version: 5.15.0-204.214+amaxcz.20261201.2226
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-headers-5.15.0-204-generic-legacy (= 5.15.0-204.214+amaxcz.20261201.2226)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-headers-legacy-5.15_5.15.0-204.214+amaxcz.20261201.2226_amd64.deb
+Size: 1134
+MD5sum: d86ee60b3eac97ca7969e2e49066bf42
+SHA1: 894450529d39c594ddb760df8f8de03d789ce2f9
+SHA256: ecca7508e4f559e703e4f57a686fa00948876399605f232fe31225bd71eab63c
+Description: Latest security-patched Ubuntu 5.15 LTS headers legacy kernel metapackage
+
+Package: linux-headers-6.8.0-151-legacy
+Version: 6.8.0-151.151+amaxcz.20261201.2226
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 71355
+Depends: coreutils
+Conflicts: linux-headers-6.8.0-151
+Replaces: linux-headers-6.8.0-151
+Section: devel
+Priority: optional
+Filename: pool/main/l/linux/linux-headers-6.8.0-151-legacy_6.8.0-151.151+amaxcz.20261201.2226_all.deb
+Size: 13435576
+MD5sum: f585e15f5941246a3aebbf759a2be91b
+SHA1: 84436cbe79e9b0d459fa024ae4c13dcef05badbb
+SHA256: 14132e7b0418104fec3c17184bbffb37235a078c322abc840bafb6be56a757ef
+Description: Header files related to Linux kernel 6.8.0-151 (legacy dpkg format)
+
+Package: linux-headers-6.8.0-151-generic-legacy
+Version: 6.8.0-151.151+amaxcz.20261201.2226
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 43606
+Depends: linux-headers-6.8.0-151-legacy (= 6.8.0-151.151+amaxcz.20261201.2226), gcc, make
+Conflicts: linux-headers-6.8.0-151-generic
+Replaces: linux-headers-6.8.0-151-generic
+Section: devel
+Priority: optional
+Filename: pool/main/l/linux/linux-headers-6.8.0-151-generic-legacy_6.8.0-151.151+amaxcz.20261201.2226_amd64.deb
+Size: 6480728
+MD5sum: 3885b5faf90876be058c783979c63eb6
+SHA1: 2fa7565e706f9a7d2d040c8812e4ef8ae6aaf584
+SHA256: cf7b363ecc0fa91032f6b608195516551d4468e168cb22aeacb248b42a740cfb
+Description: Linux kernel headers for 6.8.0-151-generic with statically linked host build tools
+
+Package: linux-headers-legacy-6.8
+Version: 6.8.0-151.151+amaxcz.20261201.2226
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-headers-6.8.0-151-generic-legacy (= 6.8.0-151.151+amaxcz.20261201.2226)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-headers-legacy-6.8_6.8.0-151.151+amaxcz.20261201.2226_amd64.deb
+Size: 1136
+MD5sum: 93c0565b221642b601af3bd81ebed210
+SHA1: a74a67efb55fa34e37458a212409ef617160c1e3
+SHA256: b392c608a60356618973c812a278201d7f86f8559f24e8d3df1df1811d1eac95
+Description: Latest security-patched Ubuntu 6.8 LTS headers legacy kernel metapackage
+
+Package: linux-headers-7.0.0-44-legacy
+Version: 7.0.0-44.44+amaxcz.20261201.2228
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 78992
+Depends: coreutils
+Conflicts: linux-headers-7.0.0-44
+Replaces: linux-headers-7.0.0-44
+Section: devel
+Priority: optional
+Filename: pool/main/l/linux/linux-headers-7.0.0-44-legacy_7.0.0-44.44+amaxcz.20261201.2228_all.deb
+Size: 14706992
+MD5sum: bb574c3ce07846d655f62d2d3d79763d
+SHA1: b2f3578c2dd3b7ab2d8a326762bd56419b79a3cd
+SHA256: 7764cd96b8233cc78c23bebb456d4557c9619e1ac2b0663539c0f63ef25ba1ca
+Description: Header files related to Linux kernel 7.0.0-44 (legacy dpkg format)
+
+Package: linux-headers-7.0.0-44-generic-legacy
+Version: 7.0.0-44.44+amaxcz.20261201.2228
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 47527
+Depends: linux-headers-7.0.0-44-legacy (= 7.0.0-44.44+amaxcz.20261201.2228), gcc, make
+Conflicts: linux-headers-7.0.0-44-generic
+Replaces: linux-headers-7.0.0-44-generic
+Section: devel
+Priority: optional
+Filename: pool/main/l/linux/linux-headers-7.0.0-44-generic-legacy_7.0.0-44.44+amaxcz.20261201.2228_amd64.deb
+Size: 6895318
+MD5sum: ef34b75a65df277ae829e5bbae2ca7d1
+SHA1: 2c2f19638355414e008ae384bb145b2c1a586afb
+SHA256: c0c43362d97b3ba622577871464b5842e4b90644cdc76fbc55aeb4b16714b31a
+Description: Linux kernel headers for 7.0.0-44-generic with statically linked host build tools
+
+Package: linux-headers-legacy-7.0
+Version: 7.0.0-44.44+amaxcz.20261201.2228
+Architecture: amd64
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-headers-7.0.0-44-generic-legacy (= 7.0.0-44.44+amaxcz.20261201.2228)
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-legacy-meta/linux-headers-legacy-7.0_7.0.0-44.44+amaxcz.20261201.2228_amd64.deb
+Size: 1136
+MD5sum: 1024e4e50d531b39e265c255569112e0
+SHA1: 3ee681085dc9456912eff2c6afcbb6a02764dbe5
+SHA256: 13f9252eaa138d5f03ac2d04641a883d3d4c51f391779cede20115f99dd25a72
+Description: Latest security-patched Ubuntu 7.0 LTS headers legacy kernel metapackage
+
+Package: linux-firmware-amd-graphics-legacy
+Version: 20260319.git217ca6e4-0ubuntu3.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 90763
+Depends: coreutils
+Replaces: linux-firmware-amd-graphics, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-amd-graphics-legacy_20260319.git217ca6e4-0ubuntu3.1+amaxcz.20261202.0122_all.deb
+Size: 12365444
+MD5sum: 87f956dbd31086f11efb803fba303d07
+SHA1: 6a39bb02e8f2089919ec99ddf789bd97a2cd7463
+SHA256: 3110ec732e7b4a6dc30cc89a17457905cbaacf1af4173642049795cb0d9ba628
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-amd-graphics, uncompressed for legacy kernels)
+
+Package: linux-firmware-amd-misc-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 2063
+Depends: coreutils
+Replaces: linux-firmware-amd-misc, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-amd-misc-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 245470
+MD5sum: 5ee0db9605924f0f625590f3a628c0a6
+SHA1: 25a478c43ecbbfe4daa70fdba9b6d1d994b766a6
+SHA256: 106af6dd09ae2eb48947eb1c1f4e02dbf91dac768f764f6726459426243d5d9b
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-amd-misc, uncompressed for legacy kernels)
+
+Package: linux-firmware-broadcom-wireless-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 18144
+Depends: coreutils
+Replaces: linux-firmware-broadcom-wireless, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-broadcom-wireless-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 5198766
+MD5sum: 08902e466d0d54b24137e4dd442993ff
+SHA1: 2004ce5069c9ed53dbe102d989fe6fbaf620da07
+SHA256: c585632feb84b3a90c5b39e146b4f550e4198d1d8a3eb4bf9b48cf32336ad6ba
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-broadcom-wireless, uncompressed for legacy kernels)
+
+Package: linux-firmware-intel-graphics-legacy
+Version: 20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 67141
+Depends: coreutils
+Replaces: linux-firmware-intel-graphics, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-intel-graphics-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb
+Size: 10130240
+MD5sum: 0fa609786cedaa1e70a31eb582a0e0fd
+SHA1: b4f4c6dbcf1dbca125d142caf33b1227df4a35e2
+SHA256: fddaa0385dcf54696c15c78a40ba9aede7cb0a29a5a08cf2e7990d3712e3a372
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-intel-graphics, uncompressed for legacy kernels)
+
+Package: linux-firmware-intel-misc-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 32142
+Depends: coreutils
+Replaces: linux-firmware-intel-misc, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-intel-misc-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb
+Size: 4084804
+MD5sum: 3399849ad8ea7bc5b7fc73c66771e13d
+SHA1: f6700890171dba211247a802f8cc95e3f6bb4f1f
+SHA256: 1b004fcdf333398fe6f05acd24c6ac80a9cf8a6095930a4bc215bcb8e728c2e9
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-intel-misc, uncompressed for legacy kernels)
+
+Package: linux-firmware-intel-wireless-legacy
+Version: 20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 278966
+Depends: coreutils
+Replaces: linux-firmware-intel-wireless, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-intel-wireless-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb
+Size: 21221618
+MD5sum: c5cc265f176008df1bf983a659edc4be
+SHA1: 3e4e6ba2d366704544907c93e0941fdfcb426aa9
+SHA256: b8340b7fc9847f421c9e22d61ba1da447b52b4f570357c8e6a3e286bf192f9ea
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-intel-wireless, uncompressed for legacy kernels)
+
+Package: linux-firmware-legacy
+Version: 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 1
+Depends: linux-firmware-amd-graphics-legacy (= 20260319.git217ca6e4-0ubuntu3.1+amaxcz.20261202.0122), linux-firmware-amd-misc-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-broadcom-wireless-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-intel-graphics-legacy (= 20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122), linux-firmware-intel-misc-legacy (= 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122), linux-firmware-intel-wireless-legacy (= 20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122), linux-firmware-marvell-prestera-legacy (= 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122), linux-firmware-marvell-wireless-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-mediatek-legacy (= 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122), linux-firmware-mellanox-spectrum-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-misc-legacy (= 20260319.git217ca6e4-0ubuntu2.2+amaxcz.20261202.0122), linux-firmware-netronome-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-nvidia-graphics-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-qlogic-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-qualcomm-graphics-legacy (= 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122), linux-firmware-qualcomm-misc-legacy (= 20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122), linux-firmware-qualcomm-wireless-legacy (= 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122), linux-firmware-realtek-legacy (= 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122), linux-firmware-legacy-obsolete-1 (= 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122), linux-firmware-legacy-obsolete-2 (= 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122), linux-firmware-legacy-obsolete-3 (= 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122), linux-firmware-legacy-obsolete-4 (= 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122)
+Conflicts: linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Replaces: linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Provides: linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: metapackages
+Priority: optional
+X-Upstream-Jammy-Version: 20220329.git681281e4-0ubuntu3.42
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-legacy_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb
+Size: 1544
+MD5sum: c681fc46a75756f997ccdf43e129c5d8
+SHA1: d508fa47117ccb9737518569f50d7822806c9f77
+SHA256: 24c0694d2f046249df8fe1f5c02065f57c61efbac3d1d9769b33218d01b6518c
+Description: Complete legacy-compatible Linux firmware (Resolute + Jammy obsolete blobs)
+
+Package: linux-firmware-legacy-obsolete-1
+Version: 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 101970
+Depends: coreutils
+Replaces: linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-1_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb
+Size: 16623800
+MD5sum: e60ad3e47b12518c167c956a9177dc77
+SHA1: 19d0363830b12914ee20009b392e1b756772755a
+SHA256: e4951a8186a782a6fd227a520b86e34bea6bdc202e346b9d33eaa306ac608cbf
+Description: Obsolete Jammy firmware blobs removed from Resolute (legacy compatibility)
+
+Package: linux-firmware-legacy-obsolete-2
+Version: 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 93749
+Depends: coreutils
+Replaces: linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-2_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb
+Size: 5706562
+MD5sum: d68a881b080b5b6590fcc620141f6779
+SHA1: c34ad581bb79084eab95a44b82141289afc4e881
+SHA256: 71f9992c738f8e8a1f7138f83371411b2221817e0da4be1f44e43d7a47488de6
+Description: Obsolete Jammy firmware blobs removed from Resolute (legacy compatibility)
+
+Package: linux-firmware-legacy-obsolete-3
+Version: 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 93412
+Depends: coreutils
+Replaces: linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-3_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb
+Size: 85140696
+MD5sum: 192395bc3391b5f53df6bae770995c85
+SHA1: b1ee0b2f0afc56e6cb8da9bc8af026751904d957
+SHA256: e4305a997938665889469402026d5e4f220904bd076c7973c13309166606ec69
+Description: Obsolete Jammy firmware blobs removed from Resolute (legacy compatibility)
+
+Package: linux-firmware-legacy-obsolete-4
+Version: 20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 30613
+Depends: coreutils
+Replaces: linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-legacy-obsolete-4_20260319.git217ca6e4.1ubuntu+amaxcz.20261202.0122_all.deb
+Size: 23662172
+MD5sum: 4055b6984f1c79ff5d5626abdf30cde2
+SHA1: 96a2e9f380f0a664dc7116961cbae0280cc020bf
+SHA256: a81392c6a9e1cceffd27394dbdbb56a3e419657e81ebce608caa0c803b236c2a
+Description: Obsolete Jammy firmware blobs removed from Resolute (legacy compatibility)
+
+Package: linux-firmware-marvell-prestera-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 32108
+Depends: coreutils
+Replaces: linux-firmware-marvell-prestera, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-marvell-prestera-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb
+Size: 32866556
+MD5sum: c7a8a3736792ef6f457da057468c7179
+SHA1: a37c3213351c90f7ec112a63a8f6bae8ce222711
+SHA256: 5f3a1134b2094be75b025f077564c04afdee221ea2386a817fb754a72bfd8948
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-marvell-prestera, uncompressed for legacy kernels)
+
+Package: linux-firmware-marvell-wireless-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 10689
+Depends: coreutils
+Replaces: linux-firmware-marvell-wireless, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-marvell-wireless-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 3486378
+MD5sum: 260d621a42bc40a1a3acc11e1854e522
+SHA1: 91ee4ebfc55eac08e8ee224b93d2c8479bbf2deb
+SHA256: cdda97c7f8aab09eb21c8b18ad868c30220c6f58cc5e2108b9d87822083ea7c5
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-marvell-wireless, uncompressed for legacy kernels)
+
+Package: linux-firmware-mediatek-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 60940
+Depends: coreutils
+Replaces: linux-firmware-mediatek, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-mediatek-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb
+Size: 23529186
+MD5sum: 12d15b3827550107b36736346243edf0
+SHA1: e00119e2aaf289e2e4ff1a0e5e6fe46ca66807a4
+SHA256: ab0642cd706dbcc880a57d5bb871a422fe30082ba0b6b05aaeff6fe4e1b4a493
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-mediatek, uncompressed for legacy kernels)
+
+Package: linux-firmware-mellanox-spectrum-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 62500
+Depends: coreutils
+Replaces: linux-firmware-mellanox-spectrum, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-mellanox-spectrum-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 61980420
+MD5sum: 81c51bc0620f997dcb735b01aa51a7c1
+SHA1: c2629f531c29f5e0fce2421608518a574fe9b20a
+SHA256: b9e3a760f4a804751f646f9f23327a235e7665c17b42f3a930f6cee5eb4cba1d
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-mellanox-spectrum, uncompressed for legacy kernels)
+
+Package: linux-firmware-misc-legacy
+Version: 20260319.git217ca6e4-0ubuntu2.2+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 69684
+Depends: coreutils
+Replaces: linux-firmware-misc, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-misc-legacy_20260319.git217ca6e4-0ubuntu2.2+amaxcz.20261202.0122_all.deb
+Size: 14231864
+MD5sum: 543542d1b33077f2cd448659c153692c
+SHA1: c6c363873c580c217e37339cc5a7bd4dc855ac96
+SHA256: b50c72b6e0432638715107a39c80d14d477fea7aba8890f0af7fec2310103b59
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-misc, uncompressed for legacy kernels)
+
+Package: linux-firmware-netronome-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 143506
+Depends: coreutils
+Replaces: linux-firmware-netronome, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-netronome-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 986514
+MD5sum: 7dba1646404fb099b8c1e0a0a7668f9a
+SHA1: 4597ff53f3a63ecf35808660a9acad2e988ca3ba
+SHA256: 4fada01fa81c34dfff886ffb92b09a6e62f9e12460bb98ae244a9be8566e0c3d
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-netronome, uncompressed for legacy kernels)
+
+Package: linux-firmware-nvidia-graphics-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 155336
+Depends: coreutils
+Replaces: linux-firmware-nvidia-graphics, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-nvidia-graphics-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 98624078
+MD5sum: bd58d89bee34e736d56c74408d0bb730
+SHA1: 07428941416122b112b5d1c253888ed64bbbf0e8
+SHA256: 7862bdc2cbe8a4de4d8656773971b5cd2b0efbc97f72a33f4ed53b10693c38e0
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-nvidia-graphics, uncompressed for legacy kernels)
+
+Package: linux-firmware-qlogic-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 17113
+Depends: coreutils
+Replaces: linux-firmware-qlogic, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-qlogic-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 4544992
+MD5sum: 78b75bd165a8f126a4ccc0a68a71d28d
+SHA1: bb3b9da7f24ea0c8328e60a46fa5b3cf487ffd34
+SHA256: dcb3a7ac55c9777d3d76051f2d7f87c17d266f69adb832bfd76ba4eef7ff9c81
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-qlogic, uncompressed for legacy kernels)
+
+Package: linux-firmware-qualcomm-graphics-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 32919
+Depends: coreutils
+Replaces: linux-firmware-qualcomm-graphics, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-graphics-legacy_20260319.git217ca6e4-0ubuntu1.1+amaxcz.20261202.0122_all.deb
+Size: 5857220
+MD5sum: c1ba99aca80eba852324cee4b3dc8d71
+SHA1: 0dc749b6254b5257fac44d6d5fd96675f63f7529
+SHA256: 0d02a3314e853b1b5eff7b00f51066e84e54d17794ff012b1fabc8de318a2de3
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-qualcomm-graphics, uncompressed for legacy kernels)
+
+Package: linux-firmware-qualcomm-misc-legacy
+Version: 20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 432192
+Depends: coreutils
+Replaces: linux-firmware-qualcomm-misc, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-misc-legacy_20260319.git217ca6e4-0ubuntu2.1+amaxcz.20261202.0122_all.deb
+Size: 88477118
+MD5sum: b95f458c63021a4458a7ff83a68b1b82
+SHA1: a5fc7f7c329bc7475e11e9efda658bb731fdc16c
+SHA256: 8cc44e335739c073e58e16fc6074d72ef3e6438b59d99d0575cb528d80bda44b
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-qualcomm-misc, uncompressed for legacy kernels)
+
+Package: linux-firmware-qualcomm-wireless-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 129265
+Depends: coreutils
+Replaces: linux-firmware-qualcomm-wireless, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-qualcomm-wireless-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb
+Size: 30180356
+MD5sum: 3792dc0f3e53b91454c9e0bbe448a27a
+SHA1: bc6621e2740c8753e442d9d9b5dadf51b450b29a
+SHA256: 1067cc1517e1f41ee07f695ade64651ece7edcd02907f853e31c962a84aa1a1b
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-qualcomm-wireless, uncompressed for legacy kernels)
+
+Package: linux-firmware-realtek-legacy
+Version: 20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122
+Architecture: all
+Maintainer: amaxcz <amaxcz@users.noreply.github.com>
+Installed-Size: 28940
+Depends: coreutils
+Replaces: linux-firmware-realtek, linux-firmware, firmware-linux, firmware-linux-free, firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-amd-graphics, firmware-intel-sound, firmware-misc-nonfree, firmware-mediatek, firmware-qcom-soc, firmware-qlogic, firmware-bnx2, firmware-bnx2x, firmware-cavium, firmware-libertas, firmware-ti-connectivity, firmware-sof-signed
+Section: kernel
+Priority: optional
+Filename: pool/main/l/linux-firmware-legacy/linux-firmware-realtek-legacy_20260319.git217ca6e4-0ubuntu1.2+amaxcz.20261202.0122_all.deb
+Size: 3079346
+MD5sum: 7aeb58cb5c55819a63660f355c775318
+SHA1: 3ff0bbdee01b8baf15b4ae7ef2e95e789b67e1a8
+SHA256: 3752049956525597279085e38f664109cdadeae7157615bc085820a1478c4361
+Description: Repackaged Ubuntu resolute firmware (linux-firmware-realtek, uncompressed for legacy kernels)
