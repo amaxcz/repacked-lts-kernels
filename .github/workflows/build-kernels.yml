@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
       refresh_cve_only:
-        description: "Regenerate security.html / security-YYYY.html / security.csv without rebuilding kernel .debs"
+        description: "Regenerate security/ pages and security.csv without rebuilding kernel .debs"
         required: false
         type: boolean
         default: false
@@ -292,8 +292,9 @@ jobs:
               --gpg-key-id "$key_id" \
               --gpg-passphrase-env GPG_PASSPHRASE
             if ! python security_report.py --packages-dir gh_pages_out --output-dir gh_pages_out; then
-              echo "Warning: CVE report generation failed; preserving previous security.html/csv if present."
-              cp -f old_pages/security.html old_pages/security-*.html old_pages/security.csv gh_pages_out/ 2>/dev/null || true
+              echo "Warning: CVE report generation failed; preserving previous security/ and security.csv if present."
+              cp -rf old_pages/security gh_pages_out/ 2>/dev/null || true
+              cp -f old_pages/security.csv gh_pages_out/ 2>/dev/null || true
             fi
           else
             gpg_args=""
@@ -311,8 +312,9 @@ jobs:
               $gpg_args
 
             if ! python security_report.py --packages-dir gh_pages_out --output-dir gh_pages_out; then
-              echo "Warning: CVE report generation failed; preserving previous security.html/csv if present."
-              cp -f old_pages/security.html old_pages/security-*.html old_pages/security.csv gh_pages_out/ 2>/dev/null || true
+              echo "Warning: CVE report generation failed; preserving previous security/ and security.csv if present."
+              cp -rf old_pages/security gh_pages_out/ 2>/dev/null || true
+              cp -f old_pages/security.csv gh_pages_out/ 2>/dev/null || true
             fi
           fi
 
@@ -338,7 +340,7 @@ jobs:
           https_base="https://${base#http://}"
           https_base="${https_base#https://}"
           https_base="https://$https_base"
-          for path in "/dists/${{ needs.matrix.outputs.apt_suite }}/InRelease" "/security.html" "/releases.json"; do
+          for path in "/dists/${{ needs.matrix.outputs.apt_suite }}/InRelease" "/security/" "/releases.json"; do
             for attempt in 1 2 3; do
               if curl -fsSI --max-time 15 "${https_base}${path}" >/dev/null 2>&1; then
                 echo "OK: ${https_base}${path}"

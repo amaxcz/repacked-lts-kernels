@@ -17,6 +17,7 @@ import json
 import logging
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -382,7 +383,7 @@ def render_security_html(
     by_year: dict[str, list[dict[str, object]]] | None = None,
     tracker_rev: str = "",
 ) -> str:
-    """Render ``security.html`` with overall summary, yearly links, and top-10 open Critical/High CVEs."""
+    """Render ``security/index.html`` with overall summary, yearly links, and top-10 open Critical/High CVEs."""
     now_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     c515 = _summarize_counts(rows, "status_515")
     c68 = _summarize_counts(rows, "status_68")
@@ -395,7 +396,7 @@ def render_security_html(
         if base_url.startswith("http://")
         else base_url
     )
-    canonical = html.escape(f"{https_base.rstrip('/')}/security.html", quote=True) if https_base else ""
+    canonical = html.escape(f"{https_base.rstrip('/')}/security/", quote=True) if https_base else ""
 
     if by_year is None:
         by_year = {}
@@ -411,7 +412,7 @@ def render_security_html(
         y70 = _summarize_counts(yr_list, "status_70")
         yr_esc = html.escape(yr)
         year_rows_html.append(
-            f'<tr><td><a href="security-{yr_esc}.html"><strong>{yr_esc}</strong></a></td>'
+            f'<tr><td><a href="{yr_esc}/"><strong>{yr_esc}</strong></a></td>'
             f"<td>{len(yr_list)}</td>"
             f"<td>{y515['fixed']} fixed / {y515['vulnerable']} open / {y515['fix-available']} pending</td>"
             f"<td>{y68['fixed']} fixed / {y68['vulnerable']} open / {y68['fix-available']} pending</td>"
@@ -458,8 +459,8 @@ def render_security_html(
     )
     body = (
         "<h1>Linux Kernel Security &amp; CVE Tracker</h1>\n"
-        '<p><a href="./">&larr; Back to APT Repository</a> · '
-        '<a href="security.csv">Download <code>security.csv</code></a> · '
+        '<p><a href="../">&larr; Back to APT Repository</a> · '
+        '<a href="../security.csv">Download <code>security.csv</code></a> · '
         f'<a href="{html.escape(homepage, quote=True)}">GitHub</a></p>\n'
         f"<p>Generated: <code>{now_str}</code> · Published 5.15 LTS: <code>{v515}</code> · "
         f"Published 6.8 LTS: <code>{v68}</code> · Published 7.0 LTS: <code>{v70}</code> · Source: "
@@ -506,7 +507,7 @@ def render_year_security_html(
     homepage: str,
     base_url: str,
 ) -> str:
-    """Render searchable ``security-YYYY.html`` for one CVE year."""
+    """Render searchable ``security/YYYY/index.html`` for one CVE year."""
     now_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     y515 = _summarize_counts(year_rows, "status_515")
     y68 = _summarize_counts(year_rows, "status_68")
@@ -521,20 +522,20 @@ def render_year_security_html(
         else base_url
     )
     canonical = (
-        html.escape(f"{https_base.rstrip('/')}/security-{year}.html", quote=True) if https_base else ""
+        html.escape(f"{https_base.rstrip('/')}/security/{year}/", quote=True) if https_base else ""
     )
 
     nav_items = [
         f"<strong>{html.escape(y)}</strong>"
         if y == year
-        else f'<a href="security-{html.escape(y)}.html">{html.escape(y)}</a>'
+        else f'<a href="../{html.escape(y)}/">{html.escape(y)}</a>'
         for y in all_years
     ]
     body = (
         f"<h1>Linux Kernel CVE Tracker — {yr_esc}</h1>\n"
-        '<p><a href="security.html">&larr; Security Overview</a> · '
-        '<a href="./">APT Repository</a> · '
-        '<a href="security.csv">Download <code>security.csv</code></a> · '
+        '<p><a href="../">&larr; Security Overview</a> · '
+        '<a href="../../">APT Repository</a> · '
+        '<a href="../../security.csv">Download <code>security.csv</code></a> · '
         f'<a href="{html.escape(homepage, quote=True)}">GitHub</a></p>\n'
         f'<div class="year-nav">{"".join(nav_items)}</div>\n'
         f"<p>Generated: <code>{now_str}</code> · Published 5.15 LTS: <code>{v515}</code> · "
@@ -593,8 +594,8 @@ def _existing_report_matches(
     remote_rev: str,
     published_versions: dict[str, str],
 ) -> bool:
-    """Return True if existing ``security.html`` already matches ``remote_rev`` and kernel versions."""
-    html_path = output_dir / "security.html"
+    """Return True if existing ``security/index.html`` already matches ``remote_rev`` and kernel versions."""
+    html_path = output_dir / "security" / "index.html"
     csv_path = output_dir / "security.csv"
     if not (remote_rev and html_path.is_file() and csv_path.is_file()):
         return False
@@ -616,12 +617,12 @@ def generate_security_report(
     config_path: pathlib.Path | None = None,
     force: bool = False,
 ) -> tuple[pathlib.Path, pathlib.Path]:
-    """Build ``security.html``, ``security-YYYY.html``, and ``security.csv`` inside ``output_dir``."""
+    """Build ``security/index.html``, ``security/YYYY/index.html``, and ``security.csv`` inside ``output_dir``."""
     cfg = load_config(config_path)
     published_versions = extract_published_upstream_versions(packages_dir, suite=cfg.apt.suite)
     LOG.info("Published upstream kernel versions in %s: %s", packages_dir, published_versions)
 
-    if tracker_dir is None and not force and (output_dir / "security.html").is_file():
+    if tracker_dir is None and not force and (output_dir / "security" / "index.html").is_file():
         ls_proc = subprocess.run(
             ["git", "-c", "http.version=HTTP/1.1", "ls-remote", UCT_GIT_URL, "HEAD"],
             capture_output=True,
@@ -635,7 +636,7 @@ def generate_security_report(
                     "Ubuntu CVE Tracker HEAD (%s) and kernel versions unchanged; skipping clone.",
                     remote_rev[:12],
                 )
-                return output_dir / "security.html", output_dir / "security.csv"
+                return output_dir / "security" / "index.html", output_dir / "security.csv"
 
     with tempfile.TemporaryDirectory(prefix="uct-") as tmp:
         if tracker_dir is None:
@@ -694,6 +695,8 @@ def generate_security_report(
         tracker_rev = rev_proc.stdout.strip() if rev_proc.returncode == 0 else ""
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    for stale_name in ("security.html",):
+        (output_dir / stale_name).unlink(missing_ok=True)
     for stale in output_dir.glob("security-*.html"):
         stale.unlink(missing_ok=True)
 
@@ -702,7 +705,12 @@ def generate_security_report(
         by_year.setdefault(_cve_year(r), []).append(r)
     all_years = sorted(by_year.keys(), reverse=True)
 
-    html_path = output_dir / "security.html"
+    sec_dir = output_dir / "security"
+    if sec_dir.exists():
+        shutil.rmtree(sec_dir)
+    sec_dir.mkdir(parents=True, exist_ok=True)
+
+    html_path = sec_dir / "index.html"
     csv_path = output_dir / "security.csv"
     html_path.write_text(
         render_security_html(
@@ -716,7 +724,9 @@ def generate_security_report(
         encoding="utf-8",
     )
     for yr in all_years:
-        (output_dir / f"security-{yr}.html").write_text(
+        yr_dir = sec_dir / yr
+        yr_dir.mkdir(parents=True, exist_ok=True)
+        (yr_dir / "index.html").write_text(
             render_year_security_html(
                 yr,
                 by_year[yr],
@@ -736,16 +746,16 @@ def generate_security_report(
     sitemap_path = output_dir / "sitemap.xml"
     if sitemap_path.is_file() and https_base:
         raw_sm = sitemap_path.read_text(encoding="utf-8", errors="replace")
-        # Keep non-security entries (e.g. / and /llms.txt), then append updated security.html and security-YYYY.html.
+        # Keep non-security entries (e.g. / and /llms.txt), then append updated /security/ and /security/YYYY/.
         kept_urls = [
             m.group(0)
             for m in re.finditer(r"  <url><loc>([^<]+)</loc>.*?</url>", raw_sm)
             if "/security" not in m.group(1)
         ]
         sec_urls = [
-            f"  <url><loc>{html.escape(https_base)}/security.html</loc><lastmod>{now_iso}</lastmod></url>",
+            f"  <url><loc>{html.escape(https_base)}/security/</loc><lastmod>{now_iso}</lastmod></url>",
             *[
-                f"  <url><loc>{html.escape(https_base)}/security-{html.escape(yr)}.html</loc><lastmod>{now_iso}</lastmod></url>"
+                f"  <url><loc>{html.escape(https_base)}/security/{html.escape(yr)}/</loc><lastmod>{now_iso}</lastmod></url>"
                 for yr in all_years
             ],
         ]
@@ -766,7 +776,7 @@ def generate_security_report(
             "",
             "## CVE Pages by Year",
             f"- Methodology: Debian version comparison (compare_deb_versions) of published 5.15/6.8/7.0 upstream versions against Canonical ubuntu-cve-tracker{f' (rev {tracker_rev[:12]})' if tracker_rev else ''}.",
-            *[f"- {yr} ({len(by_year[yr])} CVEs): {https_base}/security-{yr}.html" for yr in all_years],
+            *[f"- {yr} ({len(by_year[yr])} CVEs): {https_base}/security/{yr}/" for yr in all_years],
             "",
         ]
         llms_path.write_text(base_llms + "\n" + "\n".join(cve_section), encoding="utf-8")

@@ -442,7 +442,7 @@ def _render_index_html(
             "<h2>Security Updates, CVE Tracking &amp; Upstream Verification</h2>\n"
             "<p>This repository tracks Canonical's official Ubuntu LTS security updates automatically "
             "(checked hourly) to bring kernel CVE fixes to legacy hosts as quickly as possible. "
-            'Explore the <a href="security.html"><strong>Linux Kernel CVE &amp; Security Tracker</strong></a> '
+            'Explore the <a href="security/"><strong>Linux Kernel CVE &amp; Security Tracker</strong></a> '
             '(<a href="security.csv">CSV</a>) for per-CVE status across 5.15 LTS, 6.8 LTS, and 7.0 LTS, or browse '
             "Ubuntu's official trackers: "
             '<a href="https://ubuntu.com/security/notices?package=linux">Ubuntu Security Notices (USN)</a> · '
@@ -538,7 +538,7 @@ def _render_index_html(
         "<tr><td>Older <code>dpkg</code> / <code>apt</code> compatibility</td><td>Not guaranteed</td><td>Primary goal</td></tr>\n"
         "<tr><td><code>glibc</code> upgrade</td><td>May be required</td><td>Not required</td></tr>\n"
         "<tr><td>Package &amp; module format</td><td><code>zstd</code> / compressed <code>.ko</code></td><td>Legacy <code>xz</code>/<code>gz</code>, uncompressed <code>.ko</code></td></tr>\n"
-        "<tr><td>CVE tracking</td><td>Upstream</td><td>Built-in <a href=\"security.html\">CVE Tracker</a></td></tr>\n"
+        "<tr><td>CVE tracking</td><td>Upstream</td><td>Built-in <a href=\"security/\">CVE Tracker</a></td></tr>\n"
         "<tr><td>Custom kernel recompilation</td><td>—</td><td>No (byte-for-byte verified)</td></tr>\n"
         "</tbody></table></div>\n"
         '<h2 id="apt-config">APT Configuration</h2>\n'
@@ -619,7 +619,7 @@ def _render_discovery_files(
         f"- HTTPS endpoint: {https_url}/",
         f"- Source code & documentation: {apt_cfg.homepage}",
         f"- Machine-readable release manifest (JSON): {https_url}/releases.json",
-        f"- CVE & Security Tracker (5.15 / 6.8 / 7.0 LTS): {https_url}/security.html (CSV: {https_url}/security.csv)",
+        f"- CVE & Security Tracker (5.15 / 6.8 / 7.0 LTS): {https_url}/security/ (CSV: {https_url}/security.csv)",
         f"- Byte-for-byte upstream verifier: {apt_cfg.homepage}/blob/main/verify_upstream.py",
         *(
             [f"- OpenPGP RSA-4096 fingerprint: {fp}", f"- key.gpg SHA-256: {key_gpg_sha}"]
@@ -655,7 +655,7 @@ def _render_discovery_files(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"  <url><loc>{html.escape(https_url)}/</loc><lastmod>{now_iso}</lastmod></url>\n"
-        f"  <url><loc>{html.escape(https_url)}/security.html</loc><lastmod>{now_iso}</lastmod></url>\n"
+        f"  <url><loc>{html.escape(https_url)}/security/</loc><lastmod>{now_iso}</lastmod></url>\n"
         f"  <url><loc>{html.escape(https_url)}/llms.txt</loc><lastmod>{now_iso}</lastmod></url>\n"
         "</urlset>\n"
     )

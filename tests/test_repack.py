@@ -1230,7 +1230,7 @@ class OrchestrationAndCliTests(unittest.TestCase):
                 '<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 "  <url><loc>https://repacked-lts-kernels.dont-stop-me-now.com/</loc><lastmod>2026-01-01T00:00:00Z</lastmod></url>\n"
-                "  <url><loc>https://repacked-lts-kernels.dont-stop-me-now.com/security.html</loc><lastmod>2026-01-01T00:00:00Z</lastmod></url>\n"
+                "  <url><loc>https://repacked-lts-kernels.dont-stop-me-now.com/security/</loc><lastmod>2026-01-01T00:00:00Z</lastmod></url>\n"
                 "</urlset>\n",
                 encoding="utf-8",
             )
@@ -1242,18 +1242,22 @@ class OrchestrationAndCliTests(unittest.TestCase):
                 config_path=pathlib.Path(__file__).resolve().parent.parent / "config.toml",
             )
             html_text = html_path.read_text(encoding="utf-8")
-            html_2024 = (out_dir / "security-2024.html").read_text(encoding="utf-8")
-            html_2023 = (out_dir / "security-2023.html").read_text(encoding="utf-8")
+            html_2024 = (out_dir / "security" / "2024" / "index.html").read_text(encoding="utf-8")
+            html_2023 = (out_dir / "security" / "2023" / "index.html").read_text(encoding="utf-8")
             csv_text = csv_path.read_text(encoding="utf-8")
             sitemap_text = (out_dir / "sitemap.xml").read_text(encoding="utf-8")
             llms_text = (out_dir / "llms.txt").read_text(encoding="utf-8")
-            self.assertIn('href="security-2024.html"', html_text)
-            self.assertIn('href="security-2023.html"', html_text)
+            self.assertEqual(html_path, out_dir / "security" / "index.html")
+            self.assertIn('href="2024/"', html_text)
+            self.assertIn('href="2023/"', html_text)
+            self.assertIn('<link rel="canonical" href="https://repacked-lts-kernels.dont-stop-me-now.com/security/">', html_text)
+            self.assertIn('<link rel="canonical" href="https://repacked-lts-kernels.dont-stop-me-now.com/security/2024/">', html_2024)
             self.assertIn("<td>Unknown</td>", html_text)
             self.assertIn("Understanding CVE Status", html_text)
-            self.assertIn("/security-2024.html</loc>", sitemap_text)
-            self.assertIn("/security-2023.html</loc>", sitemap_text)
-            self.assertIn("/security-2024.html", llms_text)
+            self.assertIn("/security/</loc>", sitemap_text)
+            self.assertIn("/security/2024/</loc>", sitemap_text)
+            self.assertIn("/security/2023/</loc>", sitemap_text)
+            self.assertIn("/security/2024/", llms_text)
             self.assertIn('id="CVE-2024-0001"', html_text)
             self.assertNotIn('id="CVE-2023-0002"', html_text)
             self.assertIn('id="CVE-2024-0001"', html_2024)
@@ -1349,9 +1353,9 @@ class OrchestrationAndCliTests(unittest.TestCase):
                 encoding="utf-8",
             )
             out_skip = p / "skip_out"
-            out_skip.mkdir()
+            (out_skip / "security").mkdir(parents=True)
             fake_sha = "0a87bdaa083678ad98d4b0349e253375afc13ed2"
-            (out_skip / "security.html").write_text(
+            (out_skip / "security" / "index.html").write_text(
                 f'https://git.launchpad.net/ubuntu-cve-tracker/commit/?id={fake_sha}" '
                 "Published 5.15 LTS: <code>unavailable</code> "
                 "Published 6.8 LTS: <code>unavailable</code> "

@@ -23,7 +23,7 @@ Legacy `amd64` Debian (`7–11`), Ubuntu (`12.04–20.04`), and Linux Mint syste
 **Public Web & APT Repository** *(available over both HTTP and HTTPS; served from this repository's [`gh-pages`](https://github.com/amaxcz/repacked-lts-kernels/tree/gh-pages) branch via GitHub Pages + Cloudflare)*:
 - **Plain HTTP** *(Debian 7, Ubuntu 12.04, legacy GnuTLS, TLS-filtered networks)*: http://repacked-lts-kernels.dont-stop-me-now.com/
 - **HTTPS** *(Debian 8+, Ubuntu 14.04+, Linux Mint, key checksum verification; requires `apt-transport-https` on Debian ≤ 9 / Ubuntu ≤ 16.04)*: https://repacked-lts-kernels.dont-stop-me-now.com/
-- **CVE & Security Tracker** *(5.15 / 6.8 / 7.0 LTS per-CVE status & CSV)*: https://repacked-lts-kernels.dont-stop-me-now.com/security.html ([plain HTTP](http://repacked-lts-kernels.dont-stop-me-now.com/security.html) · [CSV](https://repacked-lts-kernels.dont-stop-me-now.com/security.csv))
+- **CVE & Security Tracker** *(5.15 / 6.8 / 7.0 LTS per-CVE status & CSV)*: https://repacked-lts-kernels.dont-stop-me-now.com/security/ ([plain HTTP](http://repacked-lts-kernels.dont-stop-me-now.com/security/) · [CSV](https://repacked-lts-kernels.dont-stop-me-now.com/security.csv))
 
 ## Quick Start (TL;DR)
 
@@ -293,7 +293,7 @@ Unattended-Upgrade::Origins-Pattern {
 Plenty of `amd64` servers and VMs running **Debian (7–11), Ubuntu (12.04–20.04), or Linux Mint** (or theoretically any Debian-based system) are past standard free security support yet cannot be dist-upgraded in place because user-space applications rely on pinned runtimes and old libraries. Meanwhile, you still need a newer kernel with active CVE fixes and modern drivers — **even on systems as old as Debian 7 (Wheezy), or on Debian 10/11 and Ubuntu 18.04/20.04 stuck on 4.19/5.4/5.10 kernels**.
 
 Upstream Ubuntu LTS security updates are checked **automatically every hour** so new CVE fixes land rapidly. You can inspect per-CVE status (`Fixed`, `Fix available`, `Vulnerable`, `Not affected`, etc.) for the exact published `5.15 LTS`, `6.8 LTS`, and `7.0 LTS` builds in the live tracker, or check Canonical's upstream feeds directly:
-- **Repository CVE & Security Tracker:** https://repacked-lts-kernels.dont-stop-me-now.com/security.html ([CSV export](https://repacked-lts-kernels.dont-stop-me-now.com/security.csv), generated from Canonical's `ubuntu-cve-tracker`)
+- **Repository CVE & Security Tracker:** https://repacked-lts-kernels.dont-stop-me-now.com/security/ ([CSV export](https://repacked-lts-kernels.dont-stop-me-now.com/security.csv), generated from Canonical's `ubuntu-cve-tracker`)
 - **Ubuntu Security Notices (USN):** https://ubuntu.com/security/notices?package=linux
 - **Ubuntu CVE Tracker (`linux`):** https://ubuntu.com/security/cves?package=linux
 - **Upstream Kernel Changelog:** https://launchpad.net/ubuntu/+source/linux/+changelog
@@ -368,7 +368,7 @@ Designed to work on legacy `amd64` Debian- and Ubuntu-based distributions with `
 Everything runs without a dedicated build server or third-party Python dependencies:
 
 1. **Upstream verification & repacking ([repack.py](repack.py), [deb_utils.py](deb_utils.py)):** Fetches Canonical's signed Ubuntu LTS packages (`jammy-security` / `noble-security`), verifies `Release` via `gpgv` + `ubuntu-keyring`, validates SHA-256 and byte sizes, and rewrites archives and maintainer scripts into legacy-compatible `.deb` packages.
-2. **APT repository, CVE tracker & RSA-4096 signing ([apt_repo.py](apt_repo.py), [security_report.py](security_report.py)):** Validates complete ABI sets and the 100 MiB file limit, builds `Packages`/`Packages.gz`/`Packages.xz` + `Release`, signs `Release.gpg` / `InRelease` with an RSA-4096 key, renders the static landing page, and generates `security.html` + `security.csv` from Canonical's `ubuntu-cve-tracker`.
+2. **APT repository, CVE tracker & RSA-4096 signing ([apt_repo.py](apt_repo.py), [security_report.py](security_report.py)):** Validates complete ABI sets and the 100 MiB file limit, builds `Packages`/`Packages.gz`/`Packages.xz` + `Release`, signs `Release.gpg` / `InRelease` with an RSA-4096 key, renders the static landing page, and generates `/security/` + `security.csv` from Canonical's `ubuntu-cve-tracker`.
 3. **Zero-cost delivery ([build-kernels.yml](.github/workflows/build-kernels.yml) -> `gh-pages` -> Cloudflare):** GitHub Actions tracks upstream updates hourly (and refreshes the CVE report daily), publishes signed artifacts to `gh-pages`, and Cloudflare fronts the custom domain so both plain `http://` (for 2012-era TLS/GnuTLS) and `https://` work cleanly.
 
 ### Enabling GitHub Pages & GPG Signing
