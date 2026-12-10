@@ -375,6 +375,28 @@ def _render_html_shell(title: str, description: str, canonical: str, body: str) 
     )
 
 
+def _render_footer(
+    homepage: str,
+    author: str = "Aleksey Maximov",
+    author_url: str = "https://github.com/amaxcz",
+) -> str:
+    year = datetime.datetime.now(datetime.timezone.utc).year
+    hp_esc = html.escape(homepage, quote=True)
+    author_esc = html.escape(author)
+    author_html = (
+        f'<a href="{html.escape(author_url, quote=True)}">{author_esc}</a>'
+        if author_url
+        else author_esc
+    )
+    proj_part = f'Project: <a href="{hp_esc}">{hp_esc}</a> · ' if homepage else ""
+    return (
+        "<hr><footer><p>"
+        'More projects: <a href="https://dont-stop-me-now.com/">dont-stop-me-now.com</a> · '
+        f"{proj_part}&copy; {year} {author_html}. Packaging tools: MIT License."
+        "</p></footer>"
+    )
+
+
 def render_security_html(
     rows: list[dict[str, object]],
     published_versions: dict[str, str],
@@ -382,6 +404,8 @@ def render_security_html(
     base_url: str,
     by_year: dict[str, list[dict[str, object]]] | None = None,
     tracker_rev: str = "",
+    author: str = "Aleksey Maximov",
+    author_url: str = "https://github.com/amaxcz",
 ) -> str:
     """Render ``security/index.html`` with overall summary, yearly links, and top-10 open Critical/High CVEs."""
     now_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -482,14 +506,14 @@ def render_security_html(
         "An open CVE does not necessarily mean a host is exploitable — real exposure depends on kernel config, loaded modules, hardware, and privileges. "
         "<strong>Fixed</strong> means the published kernel includes Ubuntu's security patch; <strong>Not affected</strong> means Canonical considers the branch unaffected. "
         "This report covers kernel vulnerabilities only, not the underlying legacy OS or userspace packages.</p>\n"
+        f"<h2>Top 10 Open CVEs ({len(open_all)} total)</h2>\n"
+        f"{top_table_html}"
         "<h2>Browse CVEs by Year</h2>\n"
         '<div class="table-wrap"><table><thead><tr>'
         "<th>Year</th><th>Total CVEs</th><th>5.15 LTS (<code>jammy</code>)</th><th>6.8 LTS (<code>noble</code>)</th><th>7.0 LTS (<code>resolute</code>)</th>"
         "</tr></thead>\n"
         f"<tbody>{''.join(year_rows_html)}</tbody></table></div>\n"
-        f"<h2>Top 10 Open CVEs ({len(open_all)} total)</h2>\n"
-        f"{top_table_html}"
-        "<hr><footer><p>Status determined via <code>compare_deb_versions()</code> against original Ubuntu package versions.</p></footer>"
+        f"{_render_footer(homepage, author=author, author_url=author_url)}"
     )
     return _render_html_shell(
         title="Linux Kernel Security &amp; CVE Tracker — 5.15 / 6.8 / 7.0 LTS",
@@ -506,6 +530,8 @@ def render_year_security_html(
     published_versions: dict[str, str],
     homepage: str,
     base_url: str,
+    author: str = "Aleksey Maximov",
+    author_url: str = "https://github.com/amaxcz",
 ) -> str:
     """Render searchable ``security/YYYY/index.html`` for one CVE year."""
     now_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -560,7 +586,7 @@ def render_year_security_html(
         "<th>CVE</th><th>Published</th><th>Priority</th><th>5.15 LTS</th><th>6.8 LTS</th><th>7.0 LTS</th><th>Description</th><th>References</th>"
         "</tr></thead>\n"
         f"<tbody>{_render_cve_table_rows(year_rows)}</tbody></table></div>\n"
-        "<hr><footer><p>Status determined via <code>compare_deb_versions()</code> against original Ubuntu package versions.</p></footer>\n"
+        f"{_render_footer(homepage, author=author, author_url=author_url)}\n"
         "<script>\n"
         "(function(){var q=document.getElementById('q'),f=document.getElementById('flt'),cnt=document.getElementById('cnt'),"
         "rows=document.querySelectorAll('#cvetbl tbody tr');"
@@ -720,6 +746,8 @@ def generate_security_report(
             base_url=cfg.apt.base_url,
             by_year=by_year,
             tracker_rev=tracker_rev,
+            author=cfg.apt.author,
+            author_url=cfg.apt.author_url,
         ),
         encoding="utf-8",
     )
@@ -734,6 +762,8 @@ def generate_security_report(
                 published_versions,
                 homepage=cfg.apt.homepage,
                 base_url=cfg.apt.base_url,
+                author=cfg.apt.author,
+                author_url=cfg.apt.author_url,
             ),
             encoding="utf-8",
         )
