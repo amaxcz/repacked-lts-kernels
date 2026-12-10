@@ -307,18 +307,6 @@ def build_release_bundles(
                 ]
             )
 
-        notes_lines.extend(
-            [
-                "",
-                "### Install via APT",
-                "",
-                "```bash",
-                "apt-get update",
-                f"apt-get install {install_pkg}",
-                "```",
-            ]
-        )
-
         (bundle_dir / "tag.txt").write_text(tag + "\n", encoding="utf-8")
         (bundle_dir / "title.txt").write_text(title + "\n", encoding="utf-8")
         (bundle_dir / "notes.md").write_text("\n".join(notes_lines) + "\n", encoding="utf-8")
