@@ -26,6 +26,7 @@ from unittest import mock
 
 import apt_repo
 import deb_utils
+import release_notes
 import repack
 
 
@@ -1652,6 +1653,69 @@ class OrchestrationAndCliTests(unittest.TestCase):
                 "apt_repo": apt_repo.__version__,
             },
         )
+
+    def test_release_notes_changelog_diff_and_bundle(self) -> None:
+        """Verify release_notes.py diffs Debian changelogs between versions and builds release bundles."""
+        sample_changelog = (
+            "linux (6.8.0-155.155) noble; urgency=medium\n\n"
+            "  * Fix networking race (LP: #2099999)\n"
+            "  * CVE-2026-1234\n"
+            "    - Fix use-after-free in netfilter\n\n"
+            " -- Ubuntu Kernel Team <kernel@ubuntu.com>  Wed, 09 Dec 2026 12:00:00 +0000\n\n"
+            "linux (6.8.0-153.153) noble; urgency=medium\n\n"
+            "  * CVE-2026-1111\n\n"
+            " -- Ubuntu Kernel Team <kernel@ubuntu.com>  Mon, 07 Dec 2026 12:00:00 +0000\n\n"
+            "linux (6.8.0-151.151) noble; urgency=medium\n\n"
+            "  * Old CVE-2025-9999\n\n"
+            " -- Ubuntu Kernel Team <kernel@ubuntu.com>  Mon, 01 Dec 2026 12:00:00 +0000\n"
+        )
+        diff_text, cves = release_notes.diff_debian_changelog(
+            sample_changelog, prev_version="6.8.0-151.151"
+        )
+        self.assertIn("6.8.0-155.155", diff_text)
+        self.assertIn("6.8.0-153.153", diff_text)
+        self.assertNotIn("6.8.0-151.151", diff_text)
+        self.assertEqual(cves, ["CVE-2026-1111", "CVE-2026-1234"])
+
+        with tempfile.TemporaryDirectory(prefix="relnotes-") as tmp:
+            p = pathlib.Path(tmp)
+            debs_dir = p / "new_debs"
+            debs_dir.mkdir()
+            deb_path = debs_dir / "linux-image-6.8.0-155-generic-legacy_6.8.0-155.155+amaxcz.20261209.1950_amd64.deb"
+            _make_sample_deb(
+                deb_path,
+                files={
+                    "./usr/share/doc/linux-image-6.8.0-155-generic/changelog.Debian.gz": gzip.compress(
+                        sample_changelog.encode("utf-8")
+                    )
+                },
+                control_fields={
+                    "Package": "linux-image-6.8.0-155-generic-legacy",
+                    "Version": "6.8.0-155.155+amaxcz.20261209.1950",
+                    "Architecture": "amd64",
+                    "Description": "Linux kernel image",
+                },
+            )
+            old_rel = p / "releases.json"
+            old_rel.write_text(
+                json.dumps({"series": [{"series": "6.8", "upstream_version": "6.8.0-151.151"}]}),
+                encoding="utf-8",
+            )
+            out_dir = p / "bundles"
+            bundles = release_notes.build_release_bundles(
+                new_debs_dir=debs_dir,
+                output_dir=out_dir,
+                old_releases_json=old_rel,
+                run_url="https://github.com/amaxcz/repacked-lts-kernels/actions/runs/123",
+            )
+            self.assertEqual(len(bundles), 1)
+            b = bundles[0]
+            self.assertEqual((b / "tag.txt").read_text(encoding="utf-8").strip(), "v6.8.0-155.155-legacy.20261209.1950")
+            notes = (b / "notes.md").read_text(encoding="utf-8")
+            self.assertIn("`6.8.0-151.151` -> `6.8.0-155.155`", notes)
+            self.assertIn("CVE-2026-1234", notes)
+            self.assertNotIn("CVE-2025-9999", notes)
+            self.assertIn("SHA256SUMS", notes)
 
 
 if __name__ == "__main__":

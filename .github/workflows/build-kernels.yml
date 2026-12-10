@@ -333,6 +333,35 @@ jobs:
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin gh-pages
 
+      - name: Publish GitHub Releases for newly built series
+        if: success() && inputs.refresh_cve_only != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(find new_debs -name '*.deb' 2>/dev/null | head -n 1 || true)" ]; then
+            echo "No newly built .deb packages; skipping GitHub Releases."
+            exit 0
+          fi
+          python release_notes.py \
+            --new-debs-dir new_debs \
+            --old-releases-json old_pages/releases.json \
+            --output-dir release_bundles \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          for bundle in release_bundles/*; do
+            [ -d "$bundle" ] || continue
+            tag=$(cat "$bundle/tag.txt")
+            title=$(cat "$bundle/title.txt")
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag already exists; skipping."
+              continue
+            fi
+            mapfile -t assets < "$bundle/assets.txt"
+            gh release create "$tag" \
+              --title "$title" \
+              --notes-file "$bundle/notes.md" \
+              "${assets[@]}"
+          done
+
       - name: Smoke-check published endpoints
         if: success()
         run: |
