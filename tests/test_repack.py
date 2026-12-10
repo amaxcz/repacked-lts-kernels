@@ -1702,12 +1702,13 @@ class OrchestrationAndCliTests(unittest.TestCase):
                 encoding="utf-8",
             )
             out_dir = p / "bundles"
-            bundles = release_notes.build_release_bundles(
-                new_debs_dir=debs_dir,
-                output_dir=out_dir,
-                old_releases_json=old_rel,
-                run_url="https://github.com/amaxcz/repacked-lts-kernels/actions/runs/123",
-            )
+            with mock.patch("release_notes._fetch_ubuntu_linux_changelog", return_value=sample_changelog):
+                bundles = release_notes.build_release_bundles(
+                    new_debs_dir=debs_dir,
+                    output_dir=out_dir,
+                    old_releases_json=old_rel,
+                    run_url="https://github.com/amaxcz/repacked-lts-kernels/actions/runs/123",
+                )
             self.assertEqual(len(bundles), 1)
             b = bundles[0]
             self.assertEqual((b / "tag.txt").read_text(encoding="utf-8").strip(), "v6.8.0-155.155-legacy.20261209.1950")
@@ -1715,7 +1716,8 @@ class OrchestrationAndCliTests(unittest.TestCase):
             self.assertIn("`6.8.0-151.151` -> `6.8.0-155.155`", notes)
             self.assertIn("CVE-2026-1234", notes)
             self.assertNotIn("CVE-2025-9999", notes)
-            self.assertIn("SHA256SUMS", notes)
+            self.assertNotIn("### Checksums", notes)
+            self.assertTrue((b / "SHA256SUMS").is_file())
 
 
 if __name__ == "__main__":

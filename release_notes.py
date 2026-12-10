@@ -11,6 +11,8 @@ import logging
 import pathlib
 import re
 import sys
+import urllib.error
+import urllib.request
 
 if sys.version_info < (3, 14):
     raise SystemExit(
@@ -38,6 +40,7 @@ _SERIES_PATTERNS = (
     re.compile(r"^linux-(?:image|headers)-legacy-(\d+\.\d+)(?:-full)?$"),
 )
 _MAX_CHANGELOG_LINES = 180
+_MAX_CHANGELOG_FETCH_BYTES = 256 * 1024
 
 
 def _sha256_file(path: pathlib.Path) -> str:
@@ -56,6 +59,31 @@ def _detect_series(pkg_name: str) -> str | None:
         if m:
             return m.group(1)
     return None
+
+
+def _fetch_ubuntu_linux_changelog(upstream_ver: str, timeout: float = 15.0) -> str | None:
+    """Fetch the top portion of Ubuntu's upstream ``linux`` changelog from changelogs.ubuntu.com."""
+    url = (
+        f"https://changelogs.ubuntu.com/changelogs/pool/main/l/linux/"
+        f"linux_{upstream_ver}/changelog"
+    )
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            )
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if getattr(resp, "status", 200) != 200:
+                return None
+            return resp.read(_MAX_CHANGELOG_FETCH_BYTES).decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        LOG.warning("Could not fetch upstream changelog from %s: %s", url, exc)
+        return None
 
 
 def _extract_deb_changelog(deb_path: pathlib.Path) -> str | None:
@@ -185,19 +213,30 @@ def build_release_bundles(
         bundle_dir = output_dir / series
         bundle_dir.mkdir(parents=True, exist_ok=True)
 
-        # Prefer the main linux-image-<abi>-legacy (or linux-firmware-legacy meta) for metadata & changelog.
+        # Prefer the main linux-image-<abi>-legacy for kernels, or a Resolute subpackage for firmware
+        # (the metapackage only carries a synthetic 2-line repackager changelog).
         primary_deb, primary_ctrl = items[0]
         abi = ""
-        for deb, ctrl in items:
-            pkg = ctrl["Package"]
-            m_abi = re.match(r"^linux-image-(\d+\.\d+\.\d+-\d+-\S+)-legacy$", pkg)
-            if m_abi:
-                primary_deb, primary_ctrl = deb, ctrl
-                abi = m_abi.group(1)
-                break
-            if pkg == "linux-firmware-legacy":
-                primary_deb, primary_ctrl = deb, ctrl
-                break
+        if series == "firmware":
+            for candidate_name in ("linux-firmware-misc-legacy", "linux-firmware-nvidia-graphics-legacy"):
+                found = next((pair for pair in items if pair[1]["Package"] == candidate_name), None)
+                if found is not None:
+                    primary_deb, primary_ctrl = found
+                    break
+            else:
+                for deb, ctrl in items:
+                    pkg = ctrl["Package"]
+                    if pkg != "linux-firmware-legacy" and "-obsolete-" not in pkg:
+                        primary_deb, primary_ctrl = deb, ctrl
+                        break
+        else:
+            for deb, ctrl in items:
+                pkg = ctrl["Package"]
+                m_abi = re.match(r"^linux-image-(\d+\.\d+\.\d+-\d+-\S+)-legacy$", pkg)
+                if m_abi:
+                    primary_deb, primary_ctrl = deb, ctrl
+                    abi = m_abi.group(1)
+                    break
 
         repacked_ver = primary_ctrl["Version"]
         upstream_ver = repacked_ver.split("+", 1)[0]
@@ -208,12 +247,12 @@ def build_release_bundles(
             title = f"Linux Firmware Legacy ({upstream_ver})"
             install_pkg = "linux-firmware-legacy"
             changelog_url = "https://launchpad.net/ubuntu/+source/linux-firmware/+changelog"
+            changelog_raw = _extract_deb_changelog(primary_deb)
         else:
             title = f"Linux {series} LTS ({abi or upstream_ver})"
             install_pkg = f"linux-image-legacy-{series}"
             changelog_url = "https://launchpad.net/ubuntu/+source/linux/+changelog"
-
-        changelog_raw = _extract_deb_changelog(primary_deb)
+            changelog_raw = _fetch_ubuntu_linux_changelog(upstream_ver) or _extract_deb_changelog(primary_deb)
         changelog_diff, cves = (
             diff_debian_changelog(changelog_raw, prev_version=prev_ver)
             if changelog_raw
@@ -270,12 +309,6 @@ def build_release_bundles(
 
         notes_lines.extend(
             [
-                "",
-                "### Checksums (`SHA256SUMS`)",
-                "",
-                "```text",
-                *sha_lines,
-                "```",
                 "",
                 "### Install via APT",
                 "",

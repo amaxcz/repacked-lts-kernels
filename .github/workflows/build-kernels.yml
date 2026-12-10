@@ -356,9 +356,14 @@ jobs:
               continue
             fi
             mapfile -t assets < "$bundle/assets.txt"
+            latest_flag=()
+            if [ "$(basename "$bundle")" = "firmware" ]; then
+              latest_flag=(--latest=false)
+            fi
             gh release create "$tag" \
               --title "$title" \
               --notes-file "$bundle/notes.md" \
+              "${latest_flag[@]}" \
               "${assets[@]}"
           done
 
