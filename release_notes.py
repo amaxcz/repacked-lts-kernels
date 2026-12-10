@@ -290,9 +290,9 @@ def build_release_bundles(
 
         if changelog_diff:
             heading = (
-                f"### Ubuntu Changelog (`{prev_ver}` -> `{upstream_ver}`)"
+                f"### Changelog (`{prev_ver}` -> `{upstream_ver}`)"
                 if prev_ver and prev_ver != upstream_ver
-                else f"### Ubuntu Changelog (`{upstream_ver}`)"
+                else f"### Changelog (`{upstream_ver}`)"
             )
             notes_lines.extend(
                 [
