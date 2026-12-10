@@ -1713,7 +1713,10 @@ class OrchestrationAndCliTests(unittest.TestCase):
             b = bundles[0]
             self.assertEqual((b / "tag.txt").read_text(encoding="utf-8").strip(), "v6.8.0-155.155-legacy.20261209.1950")
             notes = (b / "notes.md").read_text(encoding="utf-8")
-            self.assertIn("`6.8.0-151.151` -> `6.8.0-155.155`", notes)
+            self.assertIn("`6.8.0-155.155+amaxcz.20261209.1950` (`amd64`) (previous: `6.8.0-151.151`).", notes)
+            self.assertIn("### Changelog", notes)
+            self.assertNotIn("### Changelog (", notes)
+            self.assertNotIn("## Linux 6.8 LTS", notes)
             self.assertIn("CVE-2026-1234", notes)
             self.assertNotIn("CVE-2025-9999", notes)
             self.assertNotIn("### Checksums", notes)

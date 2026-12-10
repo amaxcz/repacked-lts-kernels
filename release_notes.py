@@ -270,40 +270,41 @@ def build_release_bundles(
         sha_file.write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
         asset_paths.append(str(sha_file.resolve()))
 
-        notes_lines = [
-            f"## {title}",
-            "",
-            f"- **Package version:** `{repacked_ver}` (`{primary_ctrl.get('Architecture', 'amd64')}`)",
-            f"- **Upstream Ubuntu version:** `{upstream_ver}`"
-            + (f" (previous: `{prev_ver}`)" if prev_ver and prev_ver != upstream_ver else ""),
-            f"- **APT repository:** {https_base}/",
-            f"- **CVE & Security Tracker:** {https_base}/security/",
+        prev_part = (
+            f" (previous: `{prev_ver}`)"
+            if prev_ver and prev_ver != upstream_ver
+            else ""
+        )
+        links = [
+            f"[APT Repository]({https_base}/)",
+            f"[CVE & Security Tracker]({https_base}/security/)",
         ]
         if run_url:
-            notes_lines.append(f"- **Build & upstream verification run:** {run_url}")
+            links.append(f"[Build & Verification Run]({run_url})")
+
+        notes_lines = [
+            f"Package version: `{repacked_ver}` (`{primary_ctrl.get('Architecture', 'amd64')}`){prev_part}.",
+            "",
+            " · ".join(links),
+        ]
 
         if cves:
             cve_links = ", ".join(
                 f"[{cve}](https://ubuntu.com/security/cves/{cve})" for cve in cves
             )
-            notes_lines.extend(["", f"### CVEs Mentioned in Upstream Changelog ({len(cves)})", "", cve_links])
+            notes_lines.extend(["", f"### CVEs ({len(cves)})", "", cve_links])
 
         if changelog_diff:
-            heading = (
-                f"### Changelog (`{prev_ver}` -> `{upstream_ver}`)"
-                if prev_ver and prev_ver != upstream_ver
-                else f"### Changelog (`{upstream_ver}`)"
-            )
             notes_lines.extend(
                 [
                     "",
-                    heading,
+                    "### Changelog",
                     "",
                     "```text",
                     changelog_diff,
                     "```",
                     "",
-                    f"Full upstream changelog: {changelog_url}",
+                    f"Full changelog: {changelog_url}",
                 ]
             )
 
