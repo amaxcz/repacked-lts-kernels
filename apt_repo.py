@@ -285,29 +285,42 @@ def _render_index_html(
 
         if has_gpg:
             fetch_cmd = (
-                f'curl -fsSL -o "$TEMP_KEYRING" \\\n  {url}/key.gpg \\\n'
+                f'  curl -fsSL -o "$TEMP_KEYRING" {url}/key.gpg && \\\n'
                 if url.startswith("https://")
-                else f'wget -qO "$TEMP_KEYRING" \\\n  {url}/key.gpg \\\n'
+                else f'  wget -qO "$TEMP_KEYRING" {url}/key.gpg && \\\n'
             )
-            key_check = (
-                f'  && echo "{verify_sha256}  $TEMP_KEYRING" \\\n'
-                "    | sha256sum -c - \\\n"
-                if verify_sha256
-                else ""
-            )
-            prep_dir = "  && install -d -m 0755 /etc/apt/keyrings \\\n" if use_signed_by else ""
+            prep_dir = "  install -d -m 0755 /etc/apt/keyrings && \\\n" if use_signed_by else ""
+            if verify_sha256:
+                key_block = (
+                    "(\n"
+                    f'  KEY_SHA256="{verify_sha256}"\n'
+                    f'  KEY_PATH="{keyring_path}"\n'
+                    '  [ -r "$KEY_PATH" ] && echo "$KEY_SHA256  $KEY_PATH" | sha256sum -c - >/dev/null 2>&1 || {\n'
+                    "    TEMP_KEYRING=$(mktemp) && \\\n"
+                    f"  {fetch_cmd}"
+                    '    echo "$KEY_SHA256  $TEMP_KEYRING" | sha256sum -c - && \\\n'
+                    f"{'  ' + prep_dir if prep_dir else ''}"
+                    '    install -m 0644 "$TEMP_KEYRING" "$KEY_PATH"\n'
+                    '    rc=$?; rm -f "$TEMP_KEYRING"; [ "$rc" -eq 0 ]\n'
+                    "  }\n"
+                    ") && \\\n"
+                )
+            else:
+                direct_fetch = (
+                    f'curl -fsSL -o "{keyring_path}" {url}/key.gpg\n'
+                    if url.startswith("https://")
+                    else f'wget -qO "{keyring_path}" {url}/key.gpg\n'
+                )
+                key_block = (
+                    ("install -d -m 0755 /etc/apt/keyrings && " if use_signed_by else "")
+                    + direct_fetch
+                )
             cmd = (
-                "TEMP_KEYRING=$(mktemp) && \\\n"
-                f"{fetch_cmd}"
-                f"{key_check}"
-                f"{prep_dir}"
-                f'  && install -m 0644 "$TEMP_KEYRING" \\\n'
-                f"    {keyring_path} \\\n"
-                f'  && echo "{src}" \\\n'
-                f"    > /etc/apt/sources.list.d/{apt_cfg.origin}.list \\\n"
-                "  && apt-get update \\\n"
-                "  && apt-get install linux-image-legacy-6.8; \\\n"
-                'rm -f "$TEMP_KEYRING"\n'
+                f"{key_block}"
+                f'echo "{src}" \\\n'
+                f"  > /etc/apt/sources.list.d/{apt_cfg.origin}.list && \\\n"
+                "apt-get update && \\\n"
+                "apt-get install linux-image-legacy-6.8\n"
                 "# Or 7.0 / 5.15 (append -full for extra/GPU modules)\n"
                 "# Optional: apt-get install linux-headers-legacy-6.8   # static build tools\n"
                 "# Optional: apt-get install linux-firmware-legacy      # replaces distro firmware"

@@ -34,18 +34,21 @@ Signed with the shared **RSA-4096** GPG key (`dont-stop-me-now-archive-keyring.g
 Works when your system's current CA bundle, `curl`, or legacy GnuTLS cannot verify modern HTTPS endpoints. The key is verified against its pinned SHA-256 checksum, and `apt-get` verifies the RSA-4096 `InRelease` signature and `.deb` SHA-256 hashes:
 
 ```bash
-TEMP_KEYRING=$(mktemp) && \
-wget -qO "$TEMP_KEYRING" \
-  http://repacked-lts-kernels.dont-stop-me-now.com/key.gpg \
-  && echo "f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02  $TEMP_KEYRING" \
-    | sha256sum -c - \
-  && install -m 0644 "$TEMP_KEYRING" \
-    /etc/apt/trusted.gpg.d/dont-stop-me-now-archive-keyring.gpg \
-  && echo "deb http://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
-    > /etc/apt/sources.list.d/repacked-lts-kernels.list \
-  && apt-get update \
-  && apt-get install linux-image-legacy-6.8; \
-rm -f "$TEMP_KEYRING"
+(
+  KEY_SHA256="f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02"
+  KEY_PATH="/etc/apt/trusted.gpg.d/dont-stop-me-now-archive-keyring.gpg"
+  [ -r "$KEY_PATH" ] && echo "$KEY_SHA256  $KEY_PATH" | sha256sum -c - >/dev/null 2>&1 || {
+    TEMP_KEYRING=$(mktemp) && \
+    wget -qO "$TEMP_KEYRING" http://repacked-lts-kernels.dont-stop-me-now.com/key.gpg && \
+    echo "$KEY_SHA256  $TEMP_KEYRING" | sha256sum -c - && \
+    install -m 0644 "$TEMP_KEYRING" "$KEY_PATH"
+    rc=$?; rm -f "$TEMP_KEYRING"; [ "$rc" -eq 0 ]
+  }
+) && \
+echo "deb http://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
+  > /etc/apt/sources.list.d/repacked-lts-kernels.list && \
+apt-get update && \
+apt-get install linux-image-legacy-6.8
 # Or 7.0 (Ubuntu 26.04 GA) / 5.15 (append -full for extra/GPU modules)
 # Optional:
 apt-get install linux-headers-legacy-6.8    # ABI-matched headers with static host build tools
@@ -55,19 +58,22 @@ apt-get install linux-firmware-legacy       # uncompressed Resolute + Jammy obso
 ### Option 2 — HTTPS with `signed-by` (Debian 9+, Ubuntu 16.04+)
 
 ```bash
-TEMP_KEYRING=$(mktemp) && \
-curl -fsSL -o "$TEMP_KEYRING" \
-  https://repacked-lts-kernels.dont-stop-me-now.com/key.gpg \
-  && echo "f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02  $TEMP_KEYRING" \
-    | sha256sum -c - \
-  && install -d -m 0755 /etc/apt/keyrings \
-  && install -m 0644 "$TEMP_KEYRING" \
-    /etc/apt/keyrings/dont-stop-me-now-archive-keyring.gpg \
-  && echo "deb [signed-by=/etc/apt/keyrings/dont-stop-me-now-archive-keyring.gpg] https://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
-    > /etc/apt/sources.list.d/repacked-lts-kernels.list \
-  && apt-get update \
-  && apt-get install linux-image-legacy-6.8; \
-rm -f "$TEMP_KEYRING"
+(
+  KEY_SHA256="f48f48984ec7baafb4ca0156c9fe9f9b800e7ede809ec72acb6d19d3e33ebd02"
+  KEY_PATH="/etc/apt/keyrings/dont-stop-me-now-archive-keyring.gpg"
+  [ -r "$KEY_PATH" ] && echo "$KEY_SHA256  $KEY_PATH" | sha256sum -c - >/dev/null 2>&1 || {
+    TEMP_KEYRING=$(mktemp) && \
+    curl -fsSL -o "$TEMP_KEYRING" https://repacked-lts-kernels.dont-stop-me-now.com/key.gpg && \
+    echo "$KEY_SHA256  $TEMP_KEYRING" | sha256sum -c - && \
+    install -d -m 0755 /etc/apt/keyrings && \
+    install -m 0644 "$TEMP_KEYRING" "$KEY_PATH"
+    rc=$?; rm -f "$TEMP_KEYRING"; [ "$rc" -eq 0 ]
+  }
+) && \
+echo "deb [signed-by=/etc/apt/keyrings/dont-stop-me-now-archive-keyring.gpg] https://repacked-lts-kernels.dont-stop-me-now.com legacy main" \
+  > /etc/apt/sources.list.d/repacked-lts-kernels.list && \
+apt-get update && \
+apt-get install linux-image-legacy-6.8
 ```
 
 ### Available Metapackages

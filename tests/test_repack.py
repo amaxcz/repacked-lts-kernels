@@ -987,6 +987,8 @@ class OrchestrationAndCliTests(unittest.TestCase):
             self.assertIn(formatted_fp, html_doc)
             self.assertNotIn("[trusted=yes]", html_doc)
             self.assertIn("install -m 0644", html_doc)
+            self.assertIn("KEY_SHA256=", html_doc)
+            self.assertIn("KEY_PATH=", html_doc)
             self.assertIn("dont-stop-me-now-archive-keyring.gpg", html_doc)
             self.assertIn("Option 1 — Plain HTTP", html_doc)
             self.assertIn("Option 2 — HTTPS", html_doc)
