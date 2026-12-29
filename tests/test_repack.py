@@ -831,6 +831,8 @@ class OrchestrationAndCliTests(unittest.TestCase):
 
     def test_cli_exit_codes(self) -> None:
         """Verify main() returns 2 on invalid args and 1 on RepackError."""
+        self.assertEqual(repack.default_mirror_for_suite("noble-security"), "http://security.ubuntu.com/ubuntu")
+        self.assertEqual(repack.default_mirror_for_suite("noble-updates"), "http://archive.ubuntu.com/ubuntu")
         self.assertEqual(repack.main(["--retries", "0"]), 2)
         self.assertEqual(repack.main(["--timeout", "-1"]), 2)
         self.assertEqual(repack.main(["--target", "missing-target"]), 1)

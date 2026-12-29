@@ -145,7 +145,7 @@ class _RepackStreamState:
 
 def default_mirror_for_suite(suite: str) -> str:
     """Return the default Ubuntu mirror URL for ``suite``."""
-    if suite.endswith("-proposed"):
+    if suite.endswith(("-updates", "-proposed")):
         return "http://archive.ubuntu.com/ubuntu"
     return "http://security.ubuntu.com/ubuntu"
 

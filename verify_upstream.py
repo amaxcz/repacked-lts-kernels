@@ -28,9 +28,9 @@ import urllib.request
 from compression import zstd
 
 TARGETS: dict[str, tuple[str, str]] = {
-    "5.15-lts": ("jammy-security", "linux-image-legacy-5.15"),
-    "6.8-lts": ("noble-security", "linux-image-legacy-6.8"),
-    "7.0-lts": ("resolute-security", "linux-image-legacy-7.0"),
+    "5.15-lts": ("jammy-updates", "linux-image-legacy-5.15"),
+    "6.8-lts": ("noble-updates", "linux-image-legacy-6.8"),
+    "7.0-lts": ("resolute-updates", "linux-image-legacy-7.0"),
 }
 AR_MAGIC = b"!<arch>\n"
 
@@ -327,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", choices=sorted(TARGETS.keys()), default="6.8-lts")
     parser.add_argument("--repo-url", default="http://repacked-lts-kernels.dont-stop-me-now.com")
-    parser.add_argument("--ubuntu-mirror", default="http://security.ubuntu.com/ubuntu")
+    parser.add_argument("--ubuntu-mirror", default="http://archive.ubuntu.com/ubuntu")
     parser.add_argument("--ubuntu-keyring", default="/usr/share/keyrings/ubuntu-archive-keyring.gpg")
     parser.add_argument("--skip-ubuntu-gpg", action="store_true")
     args = parser.parse_args(argv)
