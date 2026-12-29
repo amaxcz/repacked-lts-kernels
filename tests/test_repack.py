@@ -833,6 +833,35 @@ class OrchestrationAndCliTests(unittest.TestCase):
         """Verify main() returns 2 on invalid args and 1 on RepackError."""
         self.assertEqual(repack.default_mirror_for_suite("noble-security"), "http://security.ubuntu.com/ubuntu")
         self.assertEqual(repack.default_mirror_for_suite("noble-updates"), "http://archive.ubuntu.com/ubuntu")
+
+        cfg = deb_utils.load_config(pathlib.Path(__file__).resolve().parent.parent / "config.toml")
+        t68 = next(t for t in cfg.targets if t.id == "6.8-lts")
+        self.assertEqual(t68.candidate_suites(), ("noble-security", "noble-updates"))
+
+        sec_pkgs = {"linux-image-generic": deb_utils.PackageEntry("linux-image-generic", "6.8.0-155.155", "amd64", "", 1, "a" * 64)}
+        upd_same = {"linux-image-generic": deb_utils.PackageEntry("linux-image-generic", "6.8.0-155.155", "amd64", "", 1, "b" * 64)}
+        upd_newer = {"linux-image-generic": deb_utils.PackageEntry("linux-image-generic", "6.8.0-163.163", "amd64", "", 1, "c" * 64)}
+
+        with mock.patch(
+            "repack.fetch_verified_suite_packages",
+            side_effect=[
+                ("noble-security", "http://security.ubuntu.com/ubuntu", sec_pkgs),
+                ("noble-updates", "http://archive.ubuntu.com/ubuntu", upd_same),
+            ],
+        ):
+            chosen_suite, _, _ = repack.select_best_suite_packages(t68, cfg.security, 10.0, 1)
+            self.assertEqual(chosen_suite, "noble-security")
+
+        with mock.patch(
+            "repack.fetch_verified_suite_packages",
+            side_effect=[
+                ("noble-security", "http://security.ubuntu.com/ubuntu", sec_pkgs),
+                ("noble-updates", "http://archive.ubuntu.com/ubuntu", upd_newer),
+            ],
+        ):
+            chosen_suite, _, _ = repack.select_best_suite_packages(t68, cfg.security, 10.0, 1)
+            self.assertEqual(chosen_suite, "noble-updates")
+
         self.assertEqual(repack.main(["--retries", "0"]), 2)
         self.assertEqual(repack.main(["--timeout", "-1"]), 2)
         self.assertEqual(repack.main(["--target", "missing-target"]), 1)

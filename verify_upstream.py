@@ -27,11 +27,17 @@ import urllib.error
 import urllib.request
 from compression import zstd
 
-TARGETS: dict[str, tuple[str, str]] = {
-    "5.15-lts": ("jammy-updates", "linux-image-legacy-5.15"),
-    "6.8-lts": ("noble-updates", "linux-image-legacy-6.8"),
-    "7.0-lts": ("resolute-updates", "linux-image-legacy-7.0"),
+TARGETS: dict[str, tuple[tuple[str, ...], str]] = {
+    "5.15-lts": (("jammy-security", "jammy-updates"), "linux-image-legacy-5.15"),
+    "6.8-lts": (("noble-security", "noble-updates"), "linux-image-legacy-6.8"),
+    "7.0-lts": (("resolute-security", "resolute-updates"), "linux-image-legacy-7.0"),
 }
+
+
+def _default_mirror(suite: str) -> str:
+    if suite.endswith(("-updates", "-proposed")):
+        return "http://archive.ubuntu.com/ubuntu"
+    return "http://security.ubuntu.com/ubuntu"
 AR_MAGIC = b"!<arch>\n"
 
 
@@ -203,13 +209,12 @@ def verify_package_sets(
 def run_online_verification(
     target: str,
     repo_url: str,
-    ubuntu_mirror: str,
+    ubuntu_mirror: str | None,
     ubuntu_keyring: str,
     skip_ubuntu_gpg: bool = False,
 ) -> int:
-    suite, meta_pkg = TARGETS[target]
+    suites, meta_pkg = TARGETS[target]
     repo_url = repo_url.rstrip("/")
-    ubuntu_mirror = ubuntu_mirror.rstrip("/")
 
     print(f"[1/4] Fetching repacked APT index from {repo_url} ({meta_pkg})...")
     repacked_pkgs = _parse_packages(
@@ -239,42 +244,62 @@ def run_online_verification(
     if extra_name in repacked_pkgs:
         repacked_targets.append(extra_name)
 
-    print(f"[2/4] Fetching Ubuntu {suite} Release & verifying upstream packages for ABI {abi} ({upstream_ver})...")
-    up_rel_bytes = _fetch_bytes(f"{ubuntu_mirror}/dists/{suite}/Release")
+    selected_suite = suites[0]
+    selected_mirror = (ubuntu_mirror or _default_mirror(selected_suite)).rstrip("/")
     authenticated = False
-    if not skip_ubuntu_gpg:
-        if not (shutil.which("gpgv") and pathlib.Path(ubuntu_keyring).is_file()):
-            raise VerifyError(
-                f"gpgv or keyring {ubuntu_keyring} not found for cryptographic upstream verification "
-                "(install ubuntu-archive-keyring/gpgv, or pass --skip-ubuntu-gpg for unauthenticated hash matching)."
-            )
-        up_sig_bytes = _fetch_bytes(f"{ubuntu_mirror}/dists/{suite}/Release.gpg")
-        with tempfile.TemporaryDirectory(prefix="verify-ubuntu-") as tmp:
-            rel_p = pathlib.Path(tmp) / "Release"
-            sig_p = pathlib.Path(tmp) / "Release.gpg"
-            rel_p.write_bytes(up_rel_bytes)
-            sig_p.write_bytes(up_sig_bytes)
-            proc = subprocess.run(
-                ["gpgv", "--keyring", ubuntu_keyring, str(sig_p), str(rel_p)],
-                capture_output=True,
-                text=True,
-            )
-            if proc.returncode != 0:
-                raise VerifyError(f"Ubuntu Release.gpg verification failed: {proc.stderr.strip()}")
-        authenticated = True
-        print("      Ubuntu Release.gpg signature verified via ubuntu-keyring.")
-    else:
-        print("      [NOTE] --skip-ubuntu-gpg set; matching SHA-256 against unauthenticated Release.")
+    up_pkgs: dict[str, dict[str, str]] = {}
 
-    up_artifacts = _parse_release_sha256(up_rel_bytes.decode("utf-8", errors="replace"))
-    idx_rel = "main/binary-amd64/Packages.gz"
-    if idx_rel not in up_artifacts:
-        raise VerifyError(f"Upstream {suite}/Release missing {idx_rel}")
-    exp_idx_sha, _ = up_artifacts[idx_rel]
-    up_idx_gz = _fetch_bytes(f"{ubuntu_mirror}/dists/{suite}/{idx_rel}")
-    if hashlib.sha256(up_idx_gz).hexdigest() != exp_idx_sha:
-        raise VerifyError("Upstream Packages.gz SHA-256 mismatch!")
-    up_pkgs = _parse_packages(gzip.decompress(up_idx_gz).decode("utf-8", errors="replace"))
+    for cand_suite in suites:
+        cand_mirror = (ubuntu_mirror or _default_mirror(cand_suite)).rstrip("/")
+        print(f"[2/4] Fetching Ubuntu {cand_suite} Release & checking ABI {abi} ({upstream_ver})...")
+        up_rel_bytes = _fetch_bytes(f"{cand_mirror}/dists/{cand_suite}/Release")
+        cand_auth = False
+        if not skip_ubuntu_gpg:
+            if not (shutil.which("gpgv") and pathlib.Path(ubuntu_keyring).is_file()):
+                raise VerifyError(
+                    f"gpgv or keyring {ubuntu_keyring} not found for cryptographic upstream verification "
+                    "(install ubuntu-archive-keyring/gpgv, or pass --skip-ubuntu-gpg for unauthenticated hash matching)."
+                )
+            up_sig_bytes = _fetch_bytes(f"{cand_mirror}/dists/{cand_suite}/Release.gpg")
+            with tempfile.TemporaryDirectory(prefix="verify-ubuntu-") as tmp:
+                rel_p = pathlib.Path(tmp) / "Release"
+                sig_p = pathlib.Path(tmp) / "Release.gpg"
+                rel_p.write_bytes(up_rel_bytes)
+                sig_p.write_bytes(up_sig_bytes)
+                proc = subprocess.run(
+                    ["gpgv", "--keyring", ubuntu_keyring, str(sig_p), str(rel_p)],
+                    capture_output=True,
+                    text=True,
+                )
+                if proc.returncode != 0:
+                    raise VerifyError(f"Ubuntu Release.gpg verification failed: {proc.stderr.strip()}")
+            cand_auth = True
+            print("      Ubuntu Release.gpg signature verified via ubuntu-keyring.")
+        else:
+            print("      [NOTE] --skip-ubuntu-gpg set; matching SHA-256 against unauthenticated Release.")
+
+        up_artifacts = _parse_release_sha256(up_rel_bytes.decode("utf-8", errors="replace"))
+        idx_rel = "main/binary-amd64/Packages.gz"
+        if idx_rel not in up_artifacts:
+            raise VerifyError(f"Upstream {cand_suite}/Release missing {idx_rel}")
+        exp_idx_sha, _ = up_artifacts[idx_rel]
+        up_idx_gz = _fetch_bytes(f"{cand_mirror}/dists/{cand_suite}/{idx_rel}")
+        if hashlib.sha256(up_idx_gz).hexdigest() != exp_idx_sha:
+            raise VerifyError("Upstream Packages.gz SHA-256 mismatch!")
+        cand_pkgs = _parse_packages(gzip.decompress(up_idx_gz).decode("utf-8", errors="replace"))
+        img_entry = cand_pkgs.get(f"linux-image-{abi}")
+        if img_entry and img_entry.get("Version") == upstream_ver:
+            selected_suite = cand_suite
+            selected_mirror = cand_mirror
+            authenticated = cand_auth
+            up_pkgs = cand_pkgs
+            break
+    else:
+        raise VerifyError(
+            f"linux-image-{abi} ({upstream_ver}) not found in any configured suite ({', '.join(suites)})"
+        )
+
+    ubuntu_mirror = selected_mirror
 
     up_extra_pkg = f"linux-modules-extra-{abi}"
     if up_extra_pkg in up_pkgs and extra_name not in repacked_pkgs:
@@ -327,7 +352,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", choices=sorted(TARGETS.keys()), default="6.8-lts")
     parser.add_argument("--repo-url", default="http://repacked-lts-kernels.dont-stop-me-now.com")
-    parser.add_argument("--ubuntu-mirror", default="http://archive.ubuntu.com/ubuntu")
+    parser.add_argument("--ubuntu-mirror", default=None)
     parser.add_argument("--ubuntu-keyring", default="/usr/share/keyrings/ubuntu-archive-keyring.gpg")
     parser.add_argument("--skip-ubuntu-gpg", action="store_true")
     args = parser.parse_args(argv)

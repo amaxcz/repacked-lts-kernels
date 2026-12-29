@@ -36,20 +36,20 @@ keep_versions = 1
 [[targets]]
 id = "5.15-lts"
 branch = "5.15 LTS"
-suite = "jammy-updates"
+suites = ["jammy-security", "jammy-updates"]
 arch = "amd64"
 meta_package = "linux-image-legacy-5.15"
 
 [[targets]]
 id = "6.8-lts"
 branch = "6.8 LTS"
-suite = "noble-updates"
+suites = ["noble-security", "noble-updates"]
 arch = "amd64"
 meta_package = "linux-image-legacy-6.8"
 
 [[targets]]
 id = "7.0-lts"
 branch = "7.0 LTS"
-suite = "resolute-updates"
+suites = ["resolute-security", "resolute-updates"]
 arch = "amd64"
 meta_package = "linux-image-legacy-7.0"

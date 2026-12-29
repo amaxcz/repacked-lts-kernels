@@ -49,6 +49,7 @@ from repack import (
     default_mirror_for_suite,
     format_changelog_entry,
     format_repacked_version,
+    select_best_suite_packages,
 )
 
 LOG = logging.getLogger("repack_headers")
@@ -665,50 +666,15 @@ def build_target_headers(
     abi_override: str | None = None,
 ) -> list[pathlib.Path]:
     """Download, verify, statically relink tools, and repack ``linux-headers`` for ``target``."""
-    mirror = (target.mirror or default_mirror_for_suite(target.suite)).rstrip("/")
-    release_url = f"{mirror}/dists/{target.suite}/Release"
-    release_gpg_url = f"{mirror}/dists/{target.suite}/Release.gpg"
-    index_rel_path = f"main/binary-{target.arch}/Packages.gz"
-    index_url = f"{mirror}/dists/{target.suite}/{index_rel_path}"
+    selected_suite, mirror, packages = select_best_suite_packages(
+        target=target,
+        sec_cfg=sec_cfg,
+        timeout=timeout,
+        retries=retries,
+    )
 
-    with tempfile.TemporaryDirectory(prefix=f"repack-hdr-{target.suite}-") as tmp:
+    with tempfile.TemporaryDirectory(prefix=f"repack-hdr-{selected_suite}-") as tmp:
         work_dir = pathlib.Path(tmp)
-        release_path = work_dir / "Release"
-        download_to_path(release_url, release_path, timeout=timeout, retries=retries)
-        release_gpg_path = work_dir / "Release.gpg"
-        if sec_cfg.verify_upstream_sig != "off":
-            has_gpg = download_to_path(
-                release_gpg_url,
-                release_gpg_path,
-                timeout=timeout,
-                retries=retries,
-                allow_not_found=(sec_cfg.verify_upstream_sig != "require"),
-            )
-            if has_gpg:
-                verify_release_signature(
-                    release_path,
-                    release_gpg_path,
-                    pathlib.Path(sec_cfg.ubuntu_keyring),
-                    mode=sec_cfg.verify_upstream_sig,
-                )
-            elif sec_cfg.verify_upstream_sig == "require":
-                raise RepackError(f"Missing Release.gpg at {release_gpg_url}")
-
-        artifacts = parse_release_sha256(release_path.read_text(encoding="utf-8", errors="replace"))
-        if index_rel_path not in artifacts:
-            raise RepackError(f"Upstream Release missing {index_rel_path}")
-        idx_art = artifacts[index_rel_path]
-        idx_gz = work_dir / "Packages.gz"
-        download_to_path(
-            index_url,
-            idx_gz,
-            timeout=timeout,
-            retries=retries,
-            expected_size=idx_art.size,
-            expected_sha256=idx_art.sha256,
-        )
-        packages = parse_packages_index(gzip.decompress(idx_gz.read_bytes()).decode("utf-8", errors="replace"))
-
         series_prefix = target.id.split("-", 1)[0]
         if abi_override:
             abi = abi_override
@@ -719,7 +685,7 @@ def build_target_headers(
                 if name.startswith(f"linux-image-{series_prefix}.") and name.endswith("-generic")
             ]
             if not img_candidates:
-                raise RepackError(f"No linux-image-{series_prefix}.*-generic found in {target.suite}")
+                raise RepackError(f"No linux-image-{series_prefix}.*-generic found in {selected_suite}")
             from deb_utils import compare_deb_versions
             import functools
 
@@ -778,7 +744,7 @@ def build_target_headers(
         replacements = build_static_header_tools(base_deb, generic_deb, abi, work_dir)
 
         bullets = [
-            f"Repackaged Ubuntu {target.suite} kernel headers ({generic_pkg.version}) for legacy Debian/Ubuntu.",
+            f"Repackaged Ubuntu {selected_suite} kernel headers ({generic_pkg.version}) for legacy Debian/Ubuntu.",
             f"Statically linked {len(replacements)} host ELF build tools (no target glibc/libelf/libssl runtime deps).",
         ]
 

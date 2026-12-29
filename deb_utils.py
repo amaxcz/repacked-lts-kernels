@@ -152,6 +152,11 @@ class TargetConfig:
     arch: str = "amd64"
     meta_package: str = ""
     mirror: str | None = None
+    suites: tuple[str, ...] = ()
+
+    def candidate_suites(self) -> tuple[str, ...]:
+        """Return ordered candidate suites (highest priority first)."""
+        return self.suites or (self.suite,)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -298,7 +303,17 @@ def load_config(config_path: pathlib.Path | None = None) -> RepoConfig:
         seen_ids: set[str] = set()
         for item in raw.get("targets", []):
             tid = str(item["id"]).strip()
-            suite = str(item["suite"]).strip()
+            raw_suites = item.get("suites")
+            if raw_suites is not None:
+                if not isinstance(raw_suites, list) or not raw_suites:
+                    raise RepackError(f"Target {tid!r} 'suites' must be a non-empty list")
+                suites = tuple(str(s).strip() for s in raw_suites if str(s).strip())
+                if not suites:
+                    raise RepackError(f"Target {tid!r} 'suites' must contain non-empty suite names")
+                suite = suites[0]
+            else:
+                suite = str(item["suite"]).strip()
+                suites = (suite,)
             arch = str(item.get("arch", "amd64")).strip()
             if not tid or not suite or not arch:
                 raise RepackError("Target entries require non-empty 'id', 'suite', and 'arch'")
@@ -313,6 +328,7 @@ def load_config(config_path: pathlib.Path | None = None) -> RepoConfig:
                     arch=arch,
                     meta_package=str(item.get("meta_package", "")),
                     mirror=item.get("mirror"),
+                    suites=suites,
                 )
             )
     except (KeyError, TypeError, ValueError) as exc:

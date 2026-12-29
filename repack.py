@@ -57,6 +57,7 @@ from deb_utils import (
     __version__ as DEB_UTILS_VERSION,
     acquire_run_lock,
     build_control_tar_gz,
+    deb_version_gt,
     download_to_path,
     install_signal_handlers,
     load_config,
@@ -1220,26 +1221,22 @@ def _make_specs(
     return specs
 
 
-def build_target_packages(
-    target: TargetConfig,
-    pkg_cfg: PackageConfig,
+def fetch_verified_suite_packages(
+    suite: str,
+    arch: str,
+    mirror_override: str | None,
     sec_cfg: SecurityConfig,
-    changelog_suite: str,
-    output_dir: pathlib.Path,
     timeout: float,
     retries: int,
-    check_apt_url: str | None,
-    force: bool,
-    dry_run: bool,
-) -> list[pathlib.Path]:
-    """Download, verify, and repack all legacy ``.deb`` packages for ``target``."""
-    mirror = (target.mirror or default_mirror_for_suite(target.suite)).rstrip("/")
-    release_url = f"{mirror}/dists/{target.suite}/Release"
-    release_gpg_url = f"{mirror}/dists/{target.suite}/Release.gpg"
-    index_rel_path = f"main/binary-{target.arch}/Packages.gz"
-    index_url = f"{mirror}/dists/{target.suite}/{index_rel_path}"
+) -> tuple[str, str, dict[str, PackageEntry]]:
+    """Fetch and cryptographically verify ``Packages.gz`` for one Ubuntu ``suite``."""
+    mirror = (mirror_override or default_mirror_for_suite(suite)).rstrip("/")
+    release_url = f"{mirror}/dists/{suite}/Release"
+    release_gpg_url = f"{mirror}/dists/{suite}/Release.gpg"
+    index_rel_path = f"main/binary-{arch}/Packages.gz"
+    index_url = f"{mirror}/dists/{suite}/{index_rel_path}"
 
-    with tempfile.TemporaryDirectory(prefix=f"repack-{target.suite}-{target.arch}-") as tmp:
+    with tempfile.TemporaryDirectory(prefix=f"repack-{suite}-{arch}-") as tmp:
         work_dir = pathlib.Path(tmp)
 
         LOG.info("Fetching Release manifest: %s", release_url)
@@ -1297,7 +1294,56 @@ def build_target_packages(
         except (gzip.BadGzipFile, OSError) as exc:
             raise RepackError(f"Failed to decompress {index_url}: {exc}") from exc
 
-        packages = parse_packages_index(packages_text)
+        return suite, mirror, parse_packages_index(packages_text)
+
+
+def select_best_suite_packages(
+    target: TargetConfig,
+    sec_cfg: SecurityConfig,
+    timeout: float,
+    retries: int,
+) -> tuple[str, str, dict[str, PackageEntry]]:
+    """Select the candidate suite with the newest kernel version (earlier suite wins ties)."""
+    best: tuple[str, str, dict[str, PackageEntry], str] | None = None
+    for suite in target.candidate_suites():
+        s_name, mirror, packages = fetch_verified_suite_packages(
+            suite=suite,
+            arch=target.arch,
+            mirror_override=target.mirror,
+            sec_cfg=sec_cfg,
+            timeout=timeout,
+            retries=retries,
+        )
+        meta = packages.get("linux-image-generic")
+        cand_ver = meta.version if meta is not None else "0"
+        if best is None or deb_version_gt(cand_ver, best[3]):
+            best = (s_name, mirror, packages, cand_ver)
+    assert best is not None
+    return best[0], best[1], best[2]
+
+
+def build_target_packages(
+    target: TargetConfig,
+    pkg_cfg: PackageConfig,
+    sec_cfg: SecurityConfig,
+    changelog_suite: str,
+    output_dir: pathlib.Path,
+    timeout: float,
+    retries: int,
+    check_apt_url: str | None,
+    force: bool,
+    dry_run: bool,
+) -> list[pathlib.Path]:
+    """Download, verify, and repack all legacy ``.deb`` packages for ``target``."""
+    selected_suite, mirror, packages = select_best_suite_packages(
+        target=target,
+        sec_cfg=sec_cfg,
+        timeout=timeout,
+        retries=retries,
+    )
+
+    with tempfile.TemporaryDirectory(prefix=f"repack-{selected_suite}-{target.arch}-") as tmp:
+        work_dir = pathlib.Path(tmp)
         abi, image_pkg, modules_pkg, extra_pkg = resolve_kernel_packages(packages)
         now_utc = datetime.datetime.now(datetime.timezone.utc)
         repacked_version = format_repacked_version(image_pkg.version, pkg_cfg, now_utc=now_utc)
@@ -1305,7 +1351,7 @@ def build_target_packages(
 
         LOG.info(
             "Resolved kernel ABI (%s/%s): %s (upstream %s -> %s)",
-            target.suite,
+            selected_suite,
             target.arch,
             abi,
             image_pkg.version,
@@ -1389,7 +1435,7 @@ def build_target_packages(
         output_dir.mkdir(parents=True, exist_ok=True)
         built_paths: list[pathlib.Path] = []
         bullets = [
-            f"Repacked from Ubuntu {target.suite} (Source: linux {image_pkg.version}).",
+            f"Repacked from Ubuntu {selected_suite} (Source: linux {image_pkg.version}).",
             "Recompressed package members to control.tar.gz + data.tar.xz for legacy dpkg (>= 1.15.6).",
             "Decompressed kernel modules (.ko.zst/.ko.xz -> .ko) and deferred depmod to postinst.",
         ]
@@ -1506,20 +1552,23 @@ def _resolve_target(cfg: RepoConfig, args: argparse.Namespace) -> TargetConfig:
     if args.target:
         for item in cfg.targets:
             if item.id == args.target:
+                suite = args.suite or item.suite
+                suites = (args.suite,) if args.suite else item.candidate_suites()
                 return TargetConfig(
                     id=item.id,
                     branch=item.branch,
-                    suite=args.suite or item.suite,
+                    suite=suite,
                     arch=args.arch or item.arch,
                     meta_package=item.meta_package,
                     mirror=args.mirror or item.mirror,
+                    suites=suites,
                 )
         raise RepackError(f"Target {args.target!r} not found in config")
 
     suite = args.suite or "noble-security"
     arch = args.arch or "amd64"
     for item in cfg.targets:
-        if item.suite == suite and item.arch == arch:
+        if suite in item.candidate_suites() and item.arch == arch:
             return TargetConfig(
                 id=item.id,
                 branch=item.branch,
@@ -1527,6 +1576,7 @@ def _resolve_target(cfg: RepoConfig, args: argparse.Namespace) -> TargetConfig:
                 arch=arch,
                 meta_package=item.meta_package,
                 mirror=args.mirror or item.mirror,
+                suites=(suite,),
             )
     return TargetConfig(
         id=suite,
@@ -1535,6 +1585,7 @@ def _resolve_target(cfg: RepoConfig, args: argparse.Namespace) -> TargetConfig:
         arch=arch,
         meta_package="",
         mirror=args.mirror,
+        suites=(suite,),
     )
 
 
