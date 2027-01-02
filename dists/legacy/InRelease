@@ -1,0 +1,42 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: repacked-lts-kernels
+Label: Repacked Ubuntu LTS Kernels
+Suite: legacy
+Codename: legacy
+Date: Sat, 02 Jan 2027 12:54:39 UTC
+Architectures: amd64
+Components: main
+Description: Security-patched Ubuntu LTS kernels repackaged with control.tar.gz, data.tar.xz, and uncompressed .ko modules for legacy Debian/Ubuntu.
+MD5Sum:
+ d03b06c468233e579143d83516199f91            47228 main/binary-amd64/Packages
+ 3886887efbd38e83d33f0b6703dab377             7344 main/binary-amd64/Packages.gz
+ 9ec7b9ef70bfb7d72053396ce5566472             6600 main/binary-amd64/Packages.xz
+ 9754c54ebdd35e4596bbbe2ddc8f854e              116 main/binary-amd64/Release
+SHA1:
+ a58456ce9bccb01dc926294d0c1a1f2b4e05cf3c            47228 main/binary-amd64/Packages
+ bca5c1ad45bd20deaf434c0006f5ca453ee5f605             7344 main/binary-amd64/Packages.gz
+ e9a0e01bddd19bb18f0f9e2bea2bb8db43269342             6600 main/binary-amd64/Packages.xz
+ 032121aedfb2f7108403e7fdaed76fb0b1708997              116 main/binary-amd64/Release
+SHA256:
+ ed1ca567a32e78fb0a03bd725c4ec7c983bd9f8e944b20e5a718d64cb363d02d            47228 main/binary-amd64/Packages
+ d4003ca84e5e5c7f1c6c09b9b5ccf1ab66b5b4d8df5c1700902295f6c061bf18             7344 main/binary-amd64/Packages.gz
+ 1413b61bb16714312b89a3c01f0b7cd891d9fe442e684c09a01ead7f7a27fd89             6600 main/binary-amd64/Packages.xz
+ f4f308e2ceeccea2a65b9d4a0c4768dd3eefbb2d3442df24a1a7b710529a5096              116 main/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEjdqmn95sK4p20e68bJcDyYfovkcFAms4848ACgkQbJcDyYfo
+vkdQLBAAtAUR/nJLFNj81ePu/kVm8MGVjMDivp1o9JzlYIqP3Q9sEeOv/fGOa6QO
+N39MG5Jk0hHYBfmiicSHAhr5/Wy10nf9TrDvmTcve6zafX6Z6lVjofPqv7Gb1mfg
+H3Hknpwb+AhUu5SpE+kWGBB5IGyuHGHBSD+C6JOxOPihV6pO/+4bmZ66kapjWjEl
+0aM5jyzFVQ36EZQ2KU+ugyczva0oARly8bs2fe5CMTAZFbzcNZBVsKfkyQBQsvgh
+BNfNJF1aM2/ZZnNXCzhuHJ8OHBjEJbThQNdKzlwckplnnlKlSxUYEtilV1eUWYyt
+lFrmHqzFo4nhj+LsEFtuGW5+Y9ZxDALHBDqDPFieHwZkegh12SR4Sz82AofQaaal
+1GTto8TaGoaxWzQONuDXHGxRi+jZb+6iCujtM/NtJ1hf13kG7rO5QT61iaPhh8Mg
+wsBUWJ6MQhZFvGSD7ZeHccKOhpETEG6Dguf/T+sFypi5PC1E3ZULqKyRPxE4OzLL
+KHq22EVnE8cVzeDPLlz7fQPQ51vG/LOuCayIgeL1hQITG57/tP/86/VelNgkc6RA
+i6Dp2gX0g/k6TmInmPexPfQNbJBMPY3vArgTeW67U9pwljXxbt3StRn0uE7KLFig
++G26f5qI96LThAJCo0pSmmAhlA1J0QhiL7MwODAzGd+rIzAM9Rw=
+=+ZJ8
+-----END PGP SIGNATURE-----

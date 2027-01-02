@@ -1,0 +1,5 @@
+Archive: legacy
+Component: main
+Origin: repacked-lts-kernels
+Label: Repacked Ubuntu LTS Kernels
+Architecture: amd64
